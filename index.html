@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Practitioner Toolkit · Paraphilic Disorders</title>
+<meta name="description" content="A DSM-5-TR based educational resource on Paraphilic Disorders for psychology students, trainees, and mental health professionals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN SYSTEM, Paraphilic Disorders Toolkit
+   Palette: warm cream, soft white, coral/rose/peach, clinical teal/navy/sage
+   Type: Fraunces (serif headings) + Plus Jakarta Sans (body)
+   ============================================================ */
+:root{
+  /* surfaces */
+  --cream:#F6F1EB;
+  --cream-2:#EFE7DC;
+  --card:#FFFDFB;
+  --ink:#2C2A28;
+  --ink-soft:#5B5650;
+  --ink-faint:#8A837A;
+  --line:#EAE0D4;
+  /* warm accents */
+  --coral:#E8836B;
+  --coral-deep:#D26A52;
+  --rose:#C98B93;
+  --peach:#F3C9A8;
+  --beige:#E7D6C2;
+  /* clinical accents */
+  --teal:#2E7D74;
+  --teal-soft:#DCEBE8;
+  --navy:#3C4A63;
+  --navy-soft:#E1E6EE;
+  --sage:#8AA98A;
+  --sage-soft:#E4EDE2;
+  --amber:#C99A3F;
+  --amber-soft:#F6ECD7;
+  /* shadows + radius */
+  --sh-sm:0 2px 8px rgba(70,55,40,.06);
+  --sh:0 8px 24px rgba(70,55,40,.10);
+  --sh-lg:0 18px 48px rgba(70,55,40,.16);
+  --r-sm:12px; --r:18px; --r-lg:26px; --r-xl:34px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{ /* soft gradient wash */
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60vw 50vh at 85% -5%, rgba(243,201,168,.40), transparent 60%), radial-gradient(55vw 45vh at -5% 10%, rgba(220,235,232,.55), transparent 55%), radial-gradient(50vw 50vh at 50% 110%, rgba(231,214,194,.45), transparent 60%);
+}
+h1,h2,h3,h4,.serif{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+::selection{background:var(--peach)}
+
+/* ---------- layout ---------- */
+.shell{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:saturate(140%) blur(12px);
+  background:rgba(246,241,235,.78);
+  border-bottom:1px solid var(--line);
+}
+.topbar .row{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;cursor:pointer}
+.brand .mark{
+  width:38px;height:38px;border-radius:12px;flex:none;
+  background:linear-gradient(135deg,var(--coral),var(--peach));
+  display:grid;place-items:center;color:#fff;font-family:'Fraunces';font-weight:700;font-size:20px;
+  box-shadow:var(--sh-sm);
+}
+.brand b{font-family:'Fraunces';font-weight:600;font-size:16.5px;letter-spacing:-.01em}
+.brand span{display:block;font-size:11px;color:var(--ink-faint);font-weight:500;letter-spacing:.02em}
+.nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav a{
+  padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink-soft);
+  transition:background .2s var(--ease),color .2s var(--ease);cursor:pointer;
+}
+.nav a:hover{background:var(--cream-2);color:var(--ink)}
+.nav a.active{background:var(--ink);color:#fff}
+.menu-btn{display:none;margin-left:auto;background:var(--card);border:1px solid var(--line);
+  width:42px;height:42px;border-radius:12px;font-size:18px;cursor:pointer;box-shadow:var(--sh-sm)}
+@media(max-width:820px){
+  .nav{position:fixed;inset:64px 0 auto 0;flex-direction:column;background:var(--cream);
+    border-bottom:1px solid var(--line);padding:10px 20px 18px;gap:2px;display:none;align-items:stretch}
+  .nav.open{display:flex}
+  .nav a{padding:12px 14px;border-radius:12px}
+  .menu-btn{display:grid;place-items:center}
+}
+
+/* ---------- view transitions ---------- */
+.view{display:none;animation:viewIn .5s var(--ease) both}
+.view.show{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.section{padding:46px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--teal);background:var(--teal-soft);padding:6px 13px;border-radius:999px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:64px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,58px);margin:18px 0 16px}
+.hero h1 .hl{background:linear-gradient(120deg,var(--coral-deep),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;color:var(--ink-soft);max-width:46ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer;font-family:inherit;
+  font-weight:700;font-size:15px;padding:14px 24px;border-radius:999px;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn-primary{background:linear-gradient(135deg,var(--coral),var(--coral-deep));color:#fff;box-shadow:var(--sh)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:var(--sh-lg)}
+.btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--sh-sm)}
+.btn-ghost:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.hero-art{position:relative;height:380px}
+.float-card{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--sh-lg);padding:18px 20px;animation:bob 6s ease-in-out infinite}
+.float-card .fc-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:10px}
+.float-card h4{font-size:15px;margin-bottom:3px}
+.float-card p{font-size:12.5px;color:var(--ink-faint)}
+.fc1{top:6%;left:0;width:60%}
+.fc2{top:34%;right:0;width:54%;animation-delay:-2s}
+.fc3{bottom:2%;left:12%;width:62%;animation-delay:-4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hero-stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.hero-stats .st b{font-family:'Fraunces';font-size:26px;display:block;color:var(--coral-deep)}
+.hero-stats .st span{font-size:12.5px;color:var(--ink-faint);font-weight:600}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-art{height:300px;order:-1}}
+
+/* ---------- generic cards / grids ---------- */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(24px,3.4vw,34px)}
+.sec-head p{color:var(--ink-soft);font-size:15px;max-width:60ch;margin-top:6px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-sm);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.pad{padding:22px}
+
+/* disorder "book" cards */
+.deck-card{position:relative;cursor:pointer;overflow:hidden;padding:0}
+.deck-card:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:var(--sh-lg)}
+.deck-spine{height:118px;position:relative;display:flex;align-items:flex-end;padding:16px}
+.deck-spine::after{content:"";position:absolute;left:18px;top:0;bottom:0;width:5px;background:rgba(255,255,255,.45);border-radius:3px}
+.deck-spine .ic{font-size:30px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.12))}
+.deck-body{padding:16px 18px 20px}
+.deck-body h3{font-size:18px;margin-bottom:4px}
+.deck-body .tag{font-size:11.5px;color:var(--ink-faint);font-weight:600}
+.deck-foot{display:flex;align-items:center;gap:8px;margin-top:14px}
+.mini-prog{flex:1;height:7px;background:var(--cream-2);border-radius:99px;overflow:hidden}
+.mini-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--sage));border-radius:99px;transition:width .6s var(--ease)}
+.deck-foot small{font-size:11px;color:var(--ink-faint);font-weight:700;white-space:nowrap}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;
+  padding:6px 12px;border-radius:999px;background:var(--cream-2);color:var(--ink-soft);border:1px solid var(--line)}
+.chip b{color:var(--ink);font-weight:700}
+.chip.teal{background:var(--teal-soft);color:#1f5b54;border-color:transparent}
+.chip.rose{background:#F6E5E3;color:#9c5a52;border-color:transparent}
+.chip.navy{background:var(--navy-soft);color:#36425a;border-color:transparent}
+.chip.sage{background:var(--sage-soft);color:#4f6b4f;border-color:transparent}
+.chip.amber{background:var(--amber-soft);color:#8a6a23;border-color:transparent}
+
+/* callout */
+.callout{border-radius:var(--r);padding:15px 17px;border:1px solid var(--line);background:var(--card)}
+.callout .ct{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;margin-bottom:5px}
+.callout p{font-size:14px;color:var(--ink-soft)}
+.callout.dsm{background:var(--navy-soft);border-color:transparent}.callout.dsm .ct{color:var(--navy)}
+.callout.pearl{background:var(--amber-soft);border-color:transparent}.callout.pearl .ct{color:#9a7322}
+.callout.tip{background:var(--teal-soft);border-color:transparent}.callout.tip .ct{color:var(--teal)}
+.callout.ethics{background:var(--sage-soft);border-color:transparent}.callout.ethics .ct{color:#4f6b4f}
+.callout.warn{background:#F8E7E2;border-color:transparent}.callout.warn .ct{color:var(--coral-deep)}
+
+/* ---------- DSM concept mini flashcards ---------- */
+.flip{perspective:1400px;cursor:pointer;min-height:170px}
+.flip-inner{position:relative;width:100%;height:100%;min-height:170px;transition:transform .6s var(--ease);transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:var(--r-lg);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;background:var(--card);box-shadow:var(--sh-sm)}
+.flip-back{transform:rotateY(180deg);background:linear-gradient(160deg,#fff,var(--cream))}
+.flip-face .fl-tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.flip-face h3{font-size:20px;margin:6px 0 auto}
+.flip-face .hintline{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--teal);font-weight:700;margin-top:auto}
+.flip-face p{font-size:14px;color:var(--ink-soft)}
+.flip .ic-badge{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;margin-bottom:8px}
+
+/* ---------- deck (disorder detail) viewer ---------- */
+.deck-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.deck-head .big-ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:32px;flex:none;box-shadow:var(--sh-sm)}
+.deck-head h2{font-size:clamp(26px,4vw,40px)}
+.deck-head .sub{color:var(--ink-soft);font-size:14.5px}
+.back-link{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--ink-soft);cursor:pointer;font-size:14px;margin-bottom:18px}
+.back-link:hover{color:var(--coral-deep)}
+
+.stack-wrap{margin-top:24px}
+.stack-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.stack-tabs button{border:1px solid var(--line);background:var(--card);cursor:pointer;font-family:inherit;
+  font-weight:700;font-size:13.5px;color:var(--ink-soft);padding:9px 15px;border-radius:999px;
+  display:flex;align-items:center;gap:8px;transition:all .25s var(--ease)}
+.stack-tabs button .n{width:20px;height:20px;border-radius:999px;background:var(--cream-2);display:grid;place-items:center;font-size:11px}
+.stack-tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stack-tabs button.active .n{background:rgba(255,255,255,.25)}
+.stack-tabs button.done{border-color:var(--sage)}
+.stack-tabs button.done .n{background:var(--sage);color:#fff}
+
+.bigflip{perspective:2200px;min-height:440px}
+.bigflip-inner{position:relative;width:100%;min-height:440px;transition:transform .6s var(--ease);transform-style:preserve-3d}
+.bigflip.flipped .bigflip-inner{transform:rotateY(180deg)}
+.bigflip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh);padding:30px;overflow:hidden}
+.bigflip-back{transform:rotateY(180deg);background:linear-gradient(165deg,#fff,var(--cream))}
+.cardnum{position:absolute;top:22px;right:26px;font-size:12px;font-weight:700;color:var(--ink-faint);letter-spacing:.05em}
+.face-tag{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.bigflip-face h3{font-size:25px;margin:8px 0 14px}
+.flip-hint{position:absolute;bottom:20px;left:30px;font-size:12.5px;color:var(--ink-faint);font-weight:600;display:flex;align-items:center;gap:7px}
+.deck-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.deck-nav .mid{font-size:13px;font-weight:700;color:var(--ink-soft)}
+.round-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;
+  font-size:18px;display:grid;place-items:center;box-shadow:var(--sh-sm);transition:all .2s var(--ease)}
+.round-btn:hover{transform:translateY(-2px);box-shadow:var(--sh);color:var(--coral-deep)}
+.round-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+
+/* content blocks inside cards */
+.block{margin-bottom:16px}
+.block h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:7px;
+  display:flex;align-items:center;gap:7px;font-family:'Plus Jakarta Sans';font-weight:700}
+.block p{font-size:14.5px;color:var(--ink-soft);margin-bottom:6px}
+.block ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.block ul li{font-size:14.5px;color:var(--ink-soft);padding-left:20px;position:relative}
+.block ul li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--peach)}
+.block ul li b{color:var(--ink)}
+.bio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.bio-grid{grid-template-columns:1fr}}
+.bio-col{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:15px}
+.bio-col .bh{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;margin-bottom:9px}
+.bio-col .bh .e{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px}
+.bio-col ul li{font-size:13.5px}
+.scroll-face{overflow-y:auto}
+
+.takeaway{background:linear-gradient(160deg,var(--teal-soft),#fff);border:1px solid transparent}
+.takeaway h4{color:var(--teal)}
+
+/* ---------- case studies ---------- */
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.filter-row .lbl{font-size:13px;font-weight:700;color:var(--ink-faint)}
+.fbtn{border:1px solid var(--line);background:var(--card);cursor:pointer;font-family:inherit;font-weight:700;
+  font-size:13px;padding:8px 14px;border-radius:999px;color:var(--ink-soft);transition:all .2s var(--ease)}
+.fbtn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:760px){.case-grid{grid-template-columns:1fr}}
+.case{perspective:2000px;min-height:340px}
+.case-inner{position:relative;width:100%;min-height:340px;transition:transform .6s var(--ease);transform-style:preserve-3d}
+.case.flipped .case-inner{transform:rotateY(180deg)}
+.case-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-sm);padding:22px;cursor:pointer;display:flex;flex-direction:column}
+.case-back{transform:rotateY(180deg);background:linear-gradient(165deg,#fff,var(--cream));overflow-y:auto}
+.case-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.badge{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.b-beg{background:var(--sage-soft);color:#4f6b4f}
+.b-int{background:var(--amber-soft);color:#8a6a23}
+.b-adv{background:#F6E1DB;color:var(--coral-deep)}
+.case h3{font-size:18px;margin-bottom:9px}
+.case .scn{font-size:14px;color:var(--ink-soft);flex:1}
+.case .scn b{color:var(--ink)}
+.case-cta{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--teal);margin-top:12px}
+.case-back h4{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--teal);margin:12px 0 5px;font-family:'Plus Jakarta Sans';font-weight:700}
+.case-back .dx{font-family:'Fraunces';font-size:20px;color:var(--coral-deep);margin-bottom:2px}
+.case-back p{font-size:13.5px;color:var(--ink-soft);margin-bottom:4px}
+.case-done{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.case-done button{border:1px solid var(--line);background:var(--card);cursor:pointer;font-family:inherit;font-weight:700;
+  font-size:12.5px;padding:7px 13px;border-radius:999px;color:var(--ink-soft);transition:all .2s var(--ease)}
+.case-done button.is-done{background:var(--sage);color:#fff;border-color:var(--sage)}
+
+/* progress ring on case header */
+.progwrap{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:16px 20px;box-shadow:var(--sh-sm);flex-wrap:wrap}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;flex:none;
+  background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--cream-2) 0);display:grid;place-items:center}
+.ring::after{content:attr(data-l);width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;
+  font-weight:800;font-size:14px;color:var(--teal)}
+
+/* ---------- references / rationale ---------- */
+.ref-list{display:flex;flex-direction:column;gap:14px}
+.ref{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh-sm);
+  font-size:14.5px;color:var(--ink-soft);padding-left:34px;position:relative}
+.ref::before{content:"";position:absolute;left:16px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.ref b,.ref i{color:var(--ink)}
+.prose{max-width:74ch}
+.prose p{margin-bottom:14px;color:var(--ink-soft);font-size:15.5px}
+.prose h3{font-size:21px;margin:26px 0 10px}
+.rationale-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px}
+@media(max-width:700px){.rationale-grid{grid-template-columns:1fr}}
+
+/* footer */
+.foot{border-top:1px solid var(--line);margin-top:30px;padding:30px 0 50px;color:var(--ink-faint);font-size:13px}
+.foot .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.disclaimer{background:var(--amber-soft);border:1px solid #ecdcb8;border-radius:var(--r);padding:14px 16px;font-size:13px;color:#7a5f23;margin-top:18px}
+
+/* skeleton loading */
+.skel{background:linear-gradient(100deg,var(--cream-2) 30%,#f3ece2 50%,var(--cream-2) 70%);background-size:200% 100%;
+  animation:shimmer 1.3s infinite;border-radius:var(--r)}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+/* scroll-reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* ============================================================
+   SINGLE-PAGE REVISION, drawer, sections, stacked deck, case fix
+   (later rules intentionally override earlier ones)
+   ============================================================ */
+.topbar .row{justify-content:space-between}
+.hamb{margin-left:auto;display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+  height:44px;padding:0 16px;border-radius:999px;cursor:pointer;box-shadow:var(--sh-sm);font-family:inherit;font-weight:700;font-size:13.5px;color:var(--ink-soft);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.hamb:hover{box-shadow:var(--sh);transform:translateY(-1px)}
+.hamb .bars{display:inline-flex;flex-direction:column;gap:4px}
+.hamb .bars i{width:18px;height:2px;background:var(--ink);border-radius:2px;display:block}
+
+.drawer-ov{position:fixed;inset:0;background:rgba(44,42,40,.42);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s var(--ease);z-index:90}
+.drawer-ov.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(332px,87vw);background:var(--card);box-shadow:-22px 0 64px rgba(70,55,40,.24);
+  transform:translateX(106%);transition:transform .42s var(--ease);z-index:95;display:flex;flex-direction:column;padding:18px 16px}
+.drawer.open{transform:none}
+.drawer-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 6px 14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.drawer-h b{font-family:'Fraunces';font-size:16px}
+.drawer-h span{display:block;font-size:11px;color:var(--ink-faint);font-weight:500}
+.drawer-x{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--cream);cursor:pointer;font-size:17px;line-height:1;color:var(--ink-soft);flex:none}
+.drawer-x:hover{color:var(--coral-deep)}
+.drawer-nav{display:flex;flex-direction:column;gap:1px;overflow-y:auto;padding-right:2px}
+.drawer-nav a{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:11px;font-weight:600;font-size:14px;color:var(--ink-soft);cursor:pointer;transition:background .18s var(--ease),transform .18s var(--ease),color .18s var(--ease)}
+.drawer-nav a:hover{background:var(--cream-2);color:var(--ink);transform:translateX(3px)}
+.drawer-nav a .dn{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;font-size:13px;flex:none;background:var(--cream-2)}
+.drawer-nav .grp{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);padding:13px 11px 5px}
+
+/* sections */
+.sec{padding:50px 0;scroll-margin-top:82px}
+.sec+.sec{border-top:1px solid var(--line)}
+.sec-label{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sec-num{font-family:'Fraunces';font-weight:700;font-size:14px;color:var(--coral-deep);letter-spacing:.04em}
+.sec-title{font-size:clamp(25px,3.8vw,38px)}
+.sec-sub{color:var(--ink-soft);font-size:14.5px;margin-top:4px}
+.disorder-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.disorder-head .big-ic{width:60px;height:60px;border-radius:17px;display:grid;place-items:center;font-size:30px;flex:none;box-shadow:var(--sh-sm)}
+.deck-chips{margin:12px 0 4px}
+
+/* stacked deck */
+.stack{max-width:700px;margin:20px auto 0}
+.stack-stage{position:relative;height:560px;perspective:2200px}
+.scard{position:absolute;inset:0;cursor:pointer;transition:transform .45s var(--ease),opacity .45s var(--ease);will-change:transform}
+.scard-inner{position:relative;width:100%;height:100%;transition:transform .6s var(--ease);transform-style:preserve-3d}
+.scard.flip .scard-inner{transform:rotateY(180deg)}
+.scard-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:var(--r-xl);background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-lg);overflow:hidden}
+.scard-back{transform:rotateY(180deg);background:linear-gradient(165deg,#fff,var(--cream))}
+.scard-pad{padding:28px;height:100%;display:flex;flex-direction:column}
+.center-front{justify-content:center;align-items:center;text-align:center}
+.card-kicker{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.scard-title{font-size:22px;margin:8px 0 12px;font-family:'Fraunces';font-weight:600;line-height:1.18}
+.desc-title{font-family:'Fraunces';font-weight:600;font-size:clamp(34px,7vw,48px);margin:12px 0 14px}
+.front-preview{font-size:14px;color:var(--ink-soft)}
+.front-preview p{margin-bottom:12px}
+.tap{margin-top:auto;font-size:12.5px;font-weight:700;color:var(--teal);display:inline-flex;align-items:center;gap:7px}
+.center-front .tap{margin-top:16px}
+.scard-scroll{overflow-y:auto;flex:1;margin-top:4px;padding-right:8px;-webkit-overflow-scrolling:touch}
+.flipback{margin-top:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-family:inherit;font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:999px;color:var(--ink-soft);transition:color .2s var(--ease)}
+.flipback:hover{color:var(--coral-deep)}
+.deck-ctrl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.pill{border:1px solid var(--line);background:var(--card);cursor:pointer;font-family:inherit;font-weight:700;font-size:12.5px;padding:8px 13px;border-radius:999px;color:var(--ink-soft);transition:border-color .2s var(--ease),background .2s var(--ease),color .2s var(--ease)}
+.pill:hover{border-color:var(--coral)}
+.pill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card-count{text-align:center;font-size:12.5px;font-weight:700;color:var(--ink-faint);margin-top:12px}
+@media(max-width:600px){.stack-stage{height:600px}.scard-pad{padding:22px}}
+
+/* case cards, vignette on front, no mirror (scroll lives on inner child) */
+.case{height:400px}
+.case-inner{height:100%;min-height:0}
+.case-face{overflow:hidden;cursor:pointer}
+.case-back{overflow:hidden}
+.case-scroll{overflow-y:auto;height:100%;padding-right:8px;-webkit-overflow-scrolling:touch}
+.case .scn{flex:1;overflow:hidden}
+.ctag{font-size:12px;font-weight:700;color:var(--ink-faint)}
+@media(max-width:600px){.case{height:440px}}
+
+
+/* ============================================================
+   COMPACT SWIPEABLE DECK (revision 3), overrides earlier deck styles
+   ============================================================ */
+.deck-wrap{position:relative;max-width:520px;margin:22px auto 0;padding:0 46px}
+.deck-stage{position:relative;height:300px;touch-action:pan-y}
+.dcard{position:absolute;top:0;left:0;right:0;height:100%;cursor:grab;user-select:none;-webkit-user-select:none}
+.dcard:active{cursor:grabbing}
+.dcard-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.dcard.flip .dcard-inner{transform:rotateY(180deg)}
+.dc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-lg);overflow:hidden}
+.dc-back{transform:rotateY(180deg);background:linear-gradient(165deg,#fff,var(--cream))}
+.dc-pad{padding:20px 22px;height:100%;display:flex;flex-direction:column}
+.dc-backpad{padding:16px 18px}
+.dc-center{align-items:center;justify-content:center;text-align:center}
+.dc-kick{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.dc-title{font-family:'Fraunces';font-weight:600;font-size:19px;line-height:1.22;margin:10px 0 0;color:var(--ink)}
+.dc-desc{font-family:'Fraunces';font-weight:600;font-size:34px;margin:6px 0 4px}
+.dc-tap{margin-top:auto;font-size:12px;font-weight:700;color:var(--teal);display:inline-flex;align-items:center;gap:6px}
+.dc-center .dc-tap{margin-top:14px}
+.dc-backhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:6px;cursor:pointer}
+.dc-fliphint{font-size:11px;font-weight:700;color:var(--ink-faint)}
+.dc-scroll{overflow-y:auto;flex:1;padding-right:6px;-webkit-overflow-scrolling:touch;user-select:text}
+.dc-scroll .block{margin-bottom:12px}
+.dc-scroll .block h4{font-size:12px;margin-bottom:5px}
+.dc-scroll .block p,.dc-scroll .block ul li{font-size:13.5px}
+.dc-scroll .callout{padding:11px 13px}
+.dc-scroll .callout p{font-size:13px}
+.dc-scroll .bio-grid{gap:10px}
+.dc-scroll .bio-col{padding:11px}
+.dc-scroll .bio-col ul li{font-size:12.5px}
+
+.deck-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);cursor:pointer;font-size:22px;line-height:1;
+  display:grid;place-items:center;z-index:50;color:var(--ink-soft);transition:color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.deck-arrow:hover:not(:disabled){color:var(--coral-deep);transform:translateY(-50%) scale(1.09);box-shadow:var(--sh-lg)}
+.deck-arrow:disabled{opacity:.28;cursor:default;box-shadow:var(--sh-sm)}
+.arrow-prev{left:0}.arrow-next{right:0}
+
+.deck-foot{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:18px}
+.dots{display:flex;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cream-2);border:none;cursor:pointer;padding:0;transition:background .25s var(--ease),transform .25s var(--ease)}
+.dot.on{background:var(--coral);transform:scale(1.35)}
+.deck-label{font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.deck-hintrow{font-size:11.5px;color:var(--ink-faint)}
+
+@media(max-width:560px){
+  .deck-wrap{padding:0 38px}
+  .deck-stage{height:340px}
+  .deck-arrow{width:34px;height:34px;font-size:19px}
+  .dc-desc{font-size:30px}
+}
+
+
+/* ============================================================
+   CLINICAL CASE-FILE / RESEARCH-BINDER THEME (revision 4)
+   redefines palette + typography; later rules override earlier
+   ============================================================ */
+:root{
+  --cream:#F7F3EC; --cream-2:#F1EBE0; --card:#FFFCF8; --ink:#2D2D2D; --ink-soft:#574F46; --ink-faint:#8C8475; --line:#E3DAC8;
+  --coral:#365543; --coral-deep:#2A4434; --rose:#7A5C5C; --peach:#A5B39B; --beige:#D8CCB6;
+  --teal:#365543; --teal-soft:#E7EBE1; --navy:#3C4A44; --navy-soft:#E7E9E2; --sage:#7B8C70; --sage-soft:#E9ECE0; --amber:#7C6A4D; --amber-soft:#EFE8D6;
+  --burgundy:#7A5C5C;
+  --sh-sm:0 1px 2px rgba(60,50,35,.09),0 1px 1px rgba(60,50,35,.04);
+  --sh:0 5px 16px rgba(60,50,35,.10);
+  --sh-lg:0 14px 30px rgba(60,50,35,.15);
+}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink)}
+h1,h2,h3,h4,h5,.serif{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;letter-spacing:0}
+/* paper texture backdrop */
+body::before{
+  background-color:var(--cream);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity:1;
+}
+
+/* monoline icons */
+.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;flex:none}
+
+/* ---- topbar / brand ---- */
+.topbar{background:rgba(247,243,236,.86);border-bottom:1px solid var(--line)}
+.brand .mark{background:var(--coral);border-radius:4px;font-family:'Libre Baskerville',serif;box-shadow:none;color:#F7F3EC}
+.brand b{font-family:'Libre Baskerville',serif;font-weight:700}
+.hamb{border-radius:4px;background:var(--card);color:var(--ink-soft);text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+.hamb .bars i{background:var(--ink)}
+
+/* ---- drawer ---- */
+.drawer{border-left:1px solid var(--line)}
+.drawer-h b{font-family:'Libre Baskerville',serif}
+.drawer-nav a{border-radius:4px}
+.drawer-nav a .dn{background:var(--sage-soft);color:var(--coral)}
+.drawer-nav a .dn .ic{width:15px;height:15px}
+.drawer-nav a .dn-l{flex:1}
+.drawer-nav a .dn-n{font-size:11px;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.drawer-nav .grp{color:var(--ink-faint)}
+.drawer-x{border-radius:4px}
+
+/* ---- binder cover ---- */
+.cover{padding:54px 20px 26px}
+.cover-inner{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:5px;
+  padding:50px 40px 44px;text-align:center;position:relative;box-shadow:var(--sh)}
+.cover-inner::before{content:"";position:absolute;inset:11px;border:1px solid var(--line);border-radius:3px;pointer-events:none}
+.cover-seal{width:56px;height:56px;margin:0 auto 18px;border:1.5px solid var(--coral);border-radius:50%;display:grid;place-items:center;color:var(--coral)}
+.cover-seal .ic{width:26px;height:26px}
+.cover-kicker{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--coral);font-weight:700}
+.cover-title{font-size:clamp(34px,6vw,56px);text-transform:uppercase;letter-spacing:.03em;margin:16px 0 6px;line-height:1.05}
+.cover-sub{font-family:'Libre Baskerville',serif;font-style:italic;font-weight:400;font-size:19px;color:var(--ink-soft)}
+.cover-rule{width:84px;height:2px;background:var(--coral);margin:22px auto}
+.cover-meta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+
+/* ---- sections / case-file headers ---- */
+.sec{padding:46px 0;scroll-margin-top:80px;position:relative}
+.sec+.sec{border-top:1px solid var(--line)}
+.filehead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.filehead-rule{flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--line),var(--line) 6px,transparent 6px,transparent 11px)}
+.eyebrow{background:transparent;border:1px solid var(--line);color:var(--coral);border-radius:3px;letter-spacing:.16em;
+  display:inline-flex;align-items:center;gap:8px;padding:6px 12px;font-weight:700;font-size:11.5px;text-transform:uppercase}
+.eyebrow .ic{width:15px;height:15px}
+.casefile-tag{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--coral);font-weight:700;border:1px solid var(--line);background:var(--card);padding:7px 13px;border-radius:3px;white-space:nowrap}
+.casefile-tag .ic{width:16px;height:16px}
+.sec-title{font-size:clamp(26px,3.8vw,40px);letter-spacing:.005em}
+.sec-sub{color:var(--ink-soft);font-size:14.5px;margin-top:6px}
+.disorder-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:4px 0 6px}
+.disorder-head .big-ic{width:58px;height:58px;border-radius:7px;display:grid;place-items:center;flex:none;
+  background:var(--sage-soft);color:var(--coral);border:1px solid var(--line);box-shadow:none}
+.disorder-head .big-ic .ic{width:28px;height:28px;stroke-width:1.5}
+
+/* ---- cards (generic) ---- */
+.card{border-radius:6px;box-shadow:var(--sh-sm);background:var(--card)}
+.minilabel{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--coral)}
+.minilabel .ic{width:14px;height:14px}
+.card-h{font-size:19px;margin:8px 0 6px}
+.card-p{color:var(--ink-soft);font-size:14.5px}
+
+/* ---- chips ---- */
+.chip{background:var(--card);border:1px solid var(--line);border-radius:3px;color:var(--ink-soft);font-size:12px;letter-spacing:.01em}
+.chip b{color:var(--coral)}
+.chip.teal,.chip.rose,.chip.navy,.chip.sage,.chip.amber{background:var(--sage-soft);border-color:var(--line);color:var(--ink-soft)}
+.chip.teal b,.chip.rose b,.chip.navy b,.chip.sage b,.chip.amber b{color:var(--coral-deep)}
+
+/* ---- annotation callouts ---- */
+.callout{border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:3px;background:var(--card);padding:13px 15px}
+.anno-tag{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
+.anno-tag .ic{width:14px;height:14px}
+.anno-body{font-size:14px;color:var(--ink-soft)}
+.anno-body b{color:var(--ink)}
+.callout.warn{border-left-color:var(--burgundy)} .callout.warn .anno-tag{color:var(--burgundy)}
+.callout.pearl{border-left-color:var(--amber)} .callout.pearl .anno-tag{color:var(--amber)}
+.callout.tip{border-left-color:var(--sage)} .callout.tip .anno-tag{color:#5E7050}
+.callout.ethics{border-left-color:var(--sage)} .callout.ethics .anno-tag{color:#5E7050}
+.callout.dsm{border-left-color:var(--coral)}
+.callout.takeaway{border-left-color:var(--coral);background:var(--sage-soft)}
+
+/* ---- blocks (inside card backs) ---- */
+.block h4{display:flex;align-items:center;gap:8px;color:var(--coral);font-family:'Inter',sans-serif;font-size:11.5px;
+  text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.bmark{width:9px;height:9px;border:1.5px solid var(--coral);transform:rotate(45deg);flex:none}
+.block ul li::before{background:var(--sage)}
+.block ul li b,.block p b{color:var(--ink)}
+
+/* ---- bio grid ---- */
+.bio-col{background:var(--cream);border:1px solid var(--line);border-radius:5px}
+.bio-col .bh{color:var(--ink)}
+.bio-col .bh .e{width:32px;height:32px;border-radius:6px;background:var(--sage-soft);color:var(--coral);display:grid;place-items:center}
+.bio-col .bh .e .ic{width:18px;height:18px}
+
+/* ---- foundations diagrams ---- */
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;box-shadow:var(--sh-sm)}
+.dtitle{display:flex;align-items:center;gap:9px;font-family:'Libre Baskerville',serif;font-weight:700;font-size:15px;margin-bottom:12px;color:var(--ink)}
+.dtitle .ic{width:18px;height:18px;color:var(--coral)}
+.cdiagram{width:100%;height:auto;color:var(--coral)}
+.cdiagram .dg rect{fill:var(--card);stroke:var(--line);stroke-width:1.4}
+.cdiagram .dg .hl{fill:var(--sage-soft)}
+.cdiagram .dg .hl2{fill:#E4EADF;stroke:var(--coral)}
+.cdiagram .dg line{stroke:var(--sage);stroke-width:1.5}
+.cdiagram text{fill:var(--ink);font-family:'Inter',sans-serif}
+.cdiagram .dt{font-size:13px;font-weight:700}
+.cdiagram .ds{font-size:10.5px;fill:var(--ink-soft)}
+.cdiagram .dl{font-size:11px;font-weight:700;fill:var(--coral)}
+.cdiagram .dn{font-size:10.5px;fill:var(--ink-faint);font-style:italic}
+/* flow map (consent) */
+.flowmap{display:flex;flex-direction:column;gap:10px}
+.fm-node{background:var(--sage-soft);border:1px solid var(--line);border-radius:5px;padding:10px 12px;font-size:13px;font-weight:600;text-align:center}
+.fm-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fm-branch{display:flex;flex-direction:column;gap:6px}
+.fm-edge{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);text-align:center}
+.fm-leaf{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:10px;font-size:12.5px;color:var(--ink-soft);min-height:64px}
+.fm-leaf.fm-alert{border-color:var(--burgundy);border-left:3px solid var(--burgundy)}
+/* comparison */
+.compare{border:1px solid var(--line);border-radius:5px;overflow:hidden;font-size:12.5px}
+.cmp-head{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;background:var(--sage-soft);font-weight:700}
+.cmp-head>div{padding:9px 11px}
+.cmp-a{color:var(--ink-soft)} .cmp-b{color:var(--coral-deep)}
+.cmp-row{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;border-top:1px solid var(--line)}
+.cmp-row>div{padding:9px 11px;color:var(--ink-soft)}
+.cmp-k{font-weight:700;color:var(--ink)}
+
+/* ============================================================
+   INDEX-CARD DECK (archival document styling)
+   ============================================================ */
+.deck-wrap{max-width:520px;margin:22px auto 0;padding:0 46px}
+.deck-stage{height:312px;touch-action:pan-y}
+.dc-face{border-radius:7px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh-lg);
+  background-image:linear-gradient(180deg,rgba(123,140,112,.05),transparent 60px),repeating-linear-gradient(transparent,transparent 28px,rgba(123,140,112,.10) 29px)}
+.dc-front::after{content:"";position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 22px 22px 0;border-color:transparent var(--cream-2) transparent transparent}
+.dc-back{background-image:repeating-linear-gradient(transparent,transparent 28px,rgba(123,140,112,.08) 29px)}
+.dc-pad{padding:0;height:100%;display:flex;flex-direction:column}
+.dc-doclabel{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:16px 20px 10px;border-bottom:1px solid var(--line)}
+.dc-bracket{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--coral)}
+.dc-filenum{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dc-cardtitle{font-family:'Libre Baskerville',serif;font-weight:700;font-size:23px;line-height:1.22;color:var(--ink);margin:20px 20px 0}
+.dc-tapwrap{margin-top:auto;padding:0 20px 18px}
+.dc-tap{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--coral)}
+.dc-tap .ic{width:15px;height:15px}
+.dc-backpad{padding:0}
+.dc-backpad .dc-doclabel{margin-bottom:8px}
+.dc-scroll{overflow-y:auto;flex:1;padding:0 20px;-webkit-overflow-scrolling:touch;user-select:text}
+.dc-fliphint{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--ink-faint);padding:10px 20px;border-top:1px solid var(--line)}
+.dc-fliphint .ic{width:14px;height:14px}
+.deck-arrow{border-radius:4px;background:var(--card);border:1px solid var(--line);color:var(--coral);font-family:'Libre Baskerville',serif}
+.deck-label{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.dot.on{background:var(--coral)}
+.deck-hintrow{color:var(--ink-faint);text-transform:none;letter-spacing:.02em}
+
+/* ============================================================
+   CASE ARCHIVE FOLDERS
+   ============================================================ */
+.case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:760px){.case-grid{grid-template-columns:1fr}}
+.case{height:380px}
+.case-face{border-radius:4px 8px 8px 8px;border:1px solid var(--line);background:#FBF6EC;box-shadow:var(--sh);overflow:hidden;padding:0;display:flex;flex-direction:column;cursor:pointer}
+.case-back{background:var(--card)}
+.case-tab{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--sage-soft);color:var(--coral-deep);
+  font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--line);border-top:none;border-left:none;border-radius:0 0 8px 0}
+.case-tab .ic{width:14px;height:14px}
+.case-meta{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 0}
+.case-conf{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--burgundy);font-weight:700;border:1px solid var(--burgundy);border-radius:2px;padding:2px 7px;opacity:.8}
+.case-lvl{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:2px}
+.case-lvl.Beginner{background:var(--sage-soft);color:#5E7050}
+.case-lvl.Intermediate{background:var(--amber-soft);color:var(--amber)}
+.case-lvl.Advanced{background:#EFE2DD;color:var(--burgundy)}
+.case-h{font-family:'Libre Baskerville',serif;font-size:18px;margin:12px 18px 8px;color:var(--ink)}
+.case .scn{flex:1;overflow:hidden;font-size:13.5px;color:var(--ink-soft);padding:0 18px;line-height:1.55}
+.case .scn b{color:var(--ink)}
+.case-cta{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--coral);padding:12px 18px}
+.case-cta .ic{width:15px;height:15px}
+.case-scroll{overflow-y:auto;flex:1;padding:14px 18px 4px;-webkit-overflow-scrolling:touch}
+.case-scroll h4{font-family:'Inter',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--coral);margin:12px 0 4px;font-weight:700}
+.case-scroll h4:first-child{margin-top:0}
+.case-scroll .dx{font-family:'Libre Baskerville',serif;font-size:17px;color:var(--coral-deep);margin-bottom:3px}
+.case-scroll p{font-size:13px;color:var(--ink-soft);margin-bottom:4px}
+.case-closehint{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--ink-faint);padding:9px 18px;border-top:1px solid var(--line)}
+.case-closehint .ic{width:14px;height:14px}
+
+/* ============================================================
+   REFERENCES (hanging indent, binder bibliography)
+   ============================================================ */
+.ref-list{margin-top:18px;border-top:2px solid var(--coral)}
+.ref{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;
+  padding:14px 6px 14px 32px;text-indent:-26px;font-size:14px;color:var(--ink-soft);line-height:1.6}
+.ref::before{display:none}
+.ref i{color:var(--ink)}
+
+/* misc */
+.foot{border-top:1px solid var(--line)}
+.foot .row span{color:var(--ink-faint)}
+@media(max-width:760px){
+  .grid.g2{grid-template-columns:1fr}
+  .fm-split{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .deck-wrap{padding:0 38px}
+  .deck-stage{height:350px}
+  .cmp-head,.cmp-row{grid-template-columns:.9fr 1.2fr 1.2fr}
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell row">
+    <div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <div class="mark">Ψ</div>
+      <div><b>Paraphilic Disorders</b><span>Practitioner Toolkit · DSM-5-TR</span></div>
+    </div>
+    <button class="hamb" onclick="toggleDrawer()" aria-label="Open navigation menu">
+      <span class="bars"><i></i><i></i><i></i></span> Menu
+    </button>
+  </div>
+</header>
+
+<div class="drawer-ov" id="drawerOv" onclick="toggleDrawer(false)"></div>
+<aside class="drawer" id="drawer" aria-label="Section navigation">
+  <div class="drawer-h">
+    <div><b>Contents</b><span>Jump to a section</span></div>
+    <button class="drawer-x" onclick="toggleDrawer(false)" aria-label="Close menu">✕</button>
+  </div>
+  <nav class="drawer-nav" id="drawerNav"></nav>
+</aside>
+
+<main id="page"><!-- single-page content injected --></main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="row" style="margin-top:18px">
+      <span>Interactive Practitioner Toolkit · Paraphilic Disorders</span>
+      <span>A DSM-5-TR based educational resource · 2026</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+/* ============================================================
+   DATA, all clinical & educational content
+   ============================================================ */
+const DATA = {};
+DATA.concepts = []; // DSM quick concepts
+DATA.disorders = []; // 8 disorder decks
+DATA.cases = []; // case challenge deck
+DATA.references = []; // APA 7
+
+/* ---------- DSM QUICK CONCEPTS ---------- */
+DATA.concepts = [
+  {term:'Paraphilia', icon:'🌱', tint:'var(--teal-soft)', def:'An intense, persistent sexual interest outside the usual range of stimulation with consenting, mature partners. By itself it is a descriptor of interest, not a mental disorder.'}, {term:'Paraphilic Disorder', icon:'⚕️', tint:'#F6E5E3', def:'A paraphilia that currently causes the person distress or impairment, or that entails harm or risk of harm to others. The added clinical threshold is what makes it diagnosable.'}, {term:'Consent', icon:'🤝', tint:'var(--sage-soft)', def:'Freely given, informed agreement by someone able to give it. Several paraphilic disorders are defined by acts toward a non-consenting person; absence of consent shifts the focus to harm and safeguarding.'}, {term:'Distress', icon:'💭', tint:'var(--amber-soft)', def:'Clinically significant subjective suffering linked to the urges, fantasies, or behaviour. For interests not involving others, distress is often what crosses the threshold into disorder.'}, {term:'Impairment', icon:'🧩', tint:'var(--navy-soft)', def:'Meaningful disruption to social, occupational, relational, or other important areas of functioning caused by the pattern of interest or behaviour.'}, {term:'Risk Assessment', icon:'🛡️', tint:'var(--teal-soft)', def:'Structured appraisal of the likelihood and nature of harm to others, central to disorders involving non-consenting individuals and integral to any ethical management plan.'}
+];
+
+/* ---------- REFERENCES (APA 7) ---------- */
+DATA.references = [
+  'American Psychiatric Association. (2022). <i>Diagnostic and statistical manual of mental disorders</i> (5th ed., text rev.). https://doi.org/10.1176/appi.books.9780890425787', 'American Psychiatric Association. (2013). <i>Diagnostic and statistical manual of mental disorders</i> (5th ed.). https://doi.org/10.1176/appi.books.9780890425596', 'Balon, R. (Ed.). (2016). <i>Practical guide to paraphilia and paraphilic disorders</i>. Springer. https://doi.org/10.1007/978-3-319-42650-1', 'Brown, G. R. (2023). Paraphilic disorders. In <i>MSD Manual Professional Version</i>. Merck &amp; Co.', 'Fedoroff, J. P. (2020). <i>The paraphilias: Changing suits in the evolution of sexual problem definitions</i>. Oxford University Press.', 'First, M. B. (2014). DSM-5 and paraphilic disorders. <i>Journal of the American Academy of Psychiatry and the Law, 42</i>(2), 191-201.', 'Joyal, C. C., &amp; Carpentier, J. (2017). The prevalence of paraphilic interests and behaviors in the general population: A provincial survey. <i>The Journal of Sex Research, 54</i>(2), 161-171. https://doi.org/10.1080/00224499.2016.1139034', 'Kaplan, M. S., &amp; Krueger, R. B. (2012). Cognitive-behavioral treatment of the paraphilias. <i>Israel Journal of Psychiatry and Related Sciences, 49</i>(4), 291-296.', 'Krueger, R. B., &amp; Kaplan, M. S. (2001). The paraphilic and hypersexual disorders: An overview. <i>Journal of Psychiatric Practice, 7</i>(6), 391-403. https://doi.org/10.1097/00131746-200111000-00005', 'Seto, M. C. (2018). <i>Pedophilia and sexual offending against children: Theory, assessment, and intervention</i> (2nd ed.). American Psychological Association. https://doi.org/10.1037/0000107-000', 'Thibaut, F., Cosyns, P., Fedoroff, J. P., Briken, P., Goethals, K., &amp; Bradford, J. M. W. (2020). The World Federation of Societies of Biological Psychiatry (WFSBP) guidelines for the pharmacological treatment of paraphilic disorders. <i>The World Journal of Biological Psychiatry, 21</i>(6), 412-490. https://doi.org/10.1080/15622975.2020.1744723', 'World Health Organization. (2019). <i>International statistical classification of diseases and related health problems</i> (11th ed.). https://icd.who.int/'
+];
+
+/* ---------- DISORDER DECK BUILDERS ---------- */
+const bio=(b,p,s)=>`<div class="bio-grid">
+  <div class="bio-col"><div class="bh"><span class="e">${svg('dna')}</span>Biological</div>${ul(b)}</div>
+  <div class="bio-col"><div class="bh"><span class="e">${svg('brain')}</span>Psychological</div>${ul(p)}</div>
+  <div class="bio-col"><div class="bh"><span class="e">${svg('people')}</span>Social &amp; environmental</div>${ul(s)}</div>
+</div>`;
+const takeaways=(items)=>`<div class="callout takeaway"><span class="anno-tag">${svg('bookmark')} Key Takeaways</span><div class="anno-body">${ul(items)}</div></div>`;
+
+/* card factory: standardises the 4-card structure */
+function mkCards(c){
+  return [
+    {tab:'Clinical Picture', accent:'var(--navy)', backLabel:'see full DSM-5-TR detail', front:c.cp.front, frontBody:c.cp.summary, back:c.cp.back, backBody:c.cp.body}, {tab:'Differential Diagnosis', accent:'var(--teal)', backLabel:'see the differential map', front:c.dd.front, frontBody:c.dd.summary, back:c.dd.back, backBody:c.dd.body}, {tab:'Biopsychosocial Etiology', accent:'var(--sage)', backLabel:'see contributing factors', front:c.et.front, frontBody:c.et.summary, back:c.et.back, backBody:c.et.body}, {tab:'Management Plan', accent:'var(--coral-deep)', backLabel:'see the management plan', front:c.mg.front, frontBody:c.mg.summary, back:c.mg.back, backBody:c.mg.body}
+  ];
+}
+const frontSummary=(lead,chipList)=>`<p style="font-size:15px;color:var(--ink-soft);margin-bottom:14px;max-width:54ch">${lead}</p>${chips(chipList)}`;
+
+DATA.disorders = [
+
+/* ============ 1. VOYEURISTIC ============ */
+{id:'voyeuristic', name:'Voyeuristic Disorder', short:'Arousal from observing an unsuspecting person', icon:'👁️', tint:'var(--navy-soft)', quickchips:[{label:'Age req.',val:'≥18 to diagnose',k:'navy'},{label:'Duration',val:'≥6 months',k:'teal'},{label:'Sex ratio',val:'Mostly male',k:'rose'}], cards:mkCards({
+  cp:{front:'Recurrent arousal from observing an unsuspecting person', summary:frontSummary('Sexual arousal from watching an unsuspecting person who is naked, undressing, or engaged in sexual activity, acted upon with a non-consenting person, or causing marked distress or impairment.',[{label:'Onset',val:'Adolescence / early adult',k:'teal'},{label:'Course',val:'Often chronic',k:'amber'},{label:'Lifetime acts',val:'~12% men, 4% women',k:'navy'}]), back:'Clinical picture', body:
+    block('DSM-5-TR criteria (summary)','📘','<p>Over at least 6 months, recurrent intense arousal from observing an unsuspecting person who is naked, disrobing, or engaging in sexual activity, expressed in fantasies, urges, or behaviour. The person has either acted on these urges with a non-consenting individual or the urges/fantasies cause significant distress or impairment. The individual is at least 18 years of age.</p>')+
+    block('Core features','🔑',ul(['Arousal depends on the target being <b>unaware</b> of being watched','No contact with the observed person is typically sought','Risk and secrecy may heighten arousal']))+
+    block('Typical presentation','🩺','<p>Rarely self-referred; more often identified after legal contact or relationship discovery. May report long-standing private fantasies and use of opportunities (windows, public settings) to observe others.</p>')+
+    block('Onset, course &amp; prevalence','📈',ul(['<b>Onset:</b> usually adolescence or early adulthood','<b>Course:</b> tends to be chronic, fluctuating with stress and opportunity','<b>Prevalence:</b> disorder unknown; voyeuristic <i>acts</i> may be the most common potentially law-breaking sexual behaviour, lifetime ~12% in men, ~4% in women']))+
+    block('Functional impact &amp; associated features','⚠️',ul(['Legal, occupational, and relational consequences','Shame, secrecy, and anxiety','Frequently co-occurs with other paraphilic interests']))}, dd:{front:'Distinguishing observation-based arousal from look-alikes', summary:frontSummary('The key questions: is the observed person unsuspecting, is there a non-sexual explanation, and is the behaviour better accounted for by another condition or normative curiosity?',[{label:'Rule out',val:'Mania / substance',k:'rose'},{label:'Watch',val:'Normative interest',k:'amber'}]), back:'Differential diagnosis', body:
+    block('Closely related disorders','🔍',ul(['<b>Exhibitionistic disorder:</b> exposing self vs. observing others','<b>Other paraphilic disorders:</b> commonly co-occur and must be specified','<b>Conduct disorder / antisocial patterns:</b> rule-breaking that is not sexually motivated']))+
+    block('Distinguishing characteristics','🧭',ul(['Arousal is contingent on the target being <b>unaware</b>','Curiosity about sexually explicit material involving consenting, aware adults is normative and not voyeuristic disorder']))+
+    block('Rule-outs','🚫',ul(['Manic or hypomanic episode with disinhibition','Substance intoxication','Major neurocognitive disorder or other condition reducing inhibition']))+
+    block('Comorbidities','🔗',ul(['Other paraphilic disorders','Substance use, depressive and anxiety disorders','Hypersexuality']))+
+    callout('warn','Common pitfall','⚠','Do not diagnose from a single opportunistic act or adolescent curiosity. The threshold requires recurrence, the non-consent/distress criterion, and age ≥18.')}, et:{front:'Why voyeuristic interest may develop', summary:frontSummary('No single cause. Best understood as an interaction of biological predisposition, learning history, and social context.',[{label:'Model',val:'Biopsychosocial',k:'sage'}]), back:'Biopsychosocial etiology', body:
+    bio(['Possible dysregulation of sexual arousal/inhibition systems','High sexual drive as a non-specific amplifier','Heritable temperamental traits (sensation-seeking)'], ['Conditioning: arousal paired with covert observation','Reinforcement through secrecy and risk','Cognitive distortions minimising the impact on those observed'], ['Early exposure to others\' nudity or sexual activity','Limited intimate/relational skills','Permissive or chaotic developmental environments'])}, mg:{front:'Assessment, therapy, risk &amp; ethics', summary:frontSummary('Management centres on reducing harm to others, addressing distress, and building healthier sexual and relational functioning.',[{label:'1st line',val:'CBT / relapse prevention',k:'teal'},{label:'Risk',val:'Safeguarding focus',k:'rose'}]), back:'Management plan', body:
+    block('Assessment','📋',ul(['Thorough sexual and forensic history','Structured risk assessment for harm to others','Screen for comorbid paraphilic, mood, and substance disorders']))+
+    block('Psychotherapy','🗣️',ul(['Cognitive-behavioural therapy targeting distortions and triggers','Relapse-prevention and self-management strategies','Social and intimacy skills training']))+
+    block('Pharmacological considerations','💊',ul(['SSRIs may reduce intensity/frequency of urges','Anti-androgen / GnRH agents reserved for higher-risk cases under specialist care']))+
+    block('Risk management &amp; ethics','🛡️',ul(['Prioritise safety of potential victims and legal obligations','Informed consent, confidentiality limits, non-judgemental stance','Coordinate with forensic and probation services where relevant']))+
+    block('Prognosis','📈','<p>Variable; better with engagement, low comorbidity, and motivation. Chronic course is common without treatment.</p>')+
+    takeaways(['Defined by arousal to an <b>unsuspecting</b> person; diagnose only at age ≥18','Criterion B = acted on with non-consenting person <i>or</i> distress/impairment','Management balances individual distress with safeguarding others'])}
+ })}, /* ============ 2. EXHIBITIONISTIC ============ */
+{id:'exhibitionistic', name:'Exhibitionistic Disorder', short:'Arousal from exposing genitals to an unsuspecting person', icon:'🚷', tint:'#F6E5E3', quickchips:[{label:'Duration',val:'≥6 months',k:'teal'},{label:'Prevalence',val:'~2-4% of men',k:'navy'},{label:'Specifier',val:'Target age group',k:'amber'}], cards:mkCards({
+  cp:{front:'Arousal from exposing genitals to an unsuspecting person', summary:frontSummary('Sexual arousal from exposing one\'s genitals to an unsuspecting person, acted on with a non-consenting individual, or causing marked distress or impairment.',[{label:'Onset',val:'Often by mid-20s',k:'teal'},{label:'Course',val:'Often chronic',k:'amber'},{label:'Sex',val:'Predominantly male',k:'rose'}]), back:'Clinical picture', body:
+    block('DSM-5-TR criteria (summary)','📘','<p>Over at least 6 months, recurrent intense arousal from exposing one\'s genitals to an unsuspecting person, in fantasies, urges, or behaviour, plus action on the urges with a non-consenting person or clinically significant distress/impairment. Specify whether sexually aroused by exposing to prepubertal children, to physically mature individuals, or both.</p>')+
+    block('Core features','🔑',ul(['Arousal driven by the <b>surprise or shock</b> of the observer','Contact or assault is generally not sought','Often planned, opportunistic exposure in public settings']))+
+    block('Typical presentation','🩺','<p>Frequently presents through legal channels rather than self-referral. The person may describe escalating urges and difficulty resisting in certain contexts.</p>')+
+    block('Onset, course &amp; prevalence','📈',ul(['<b>Onset:</b> commonly adolescence to mid-20s','<b>Course:</b> can be chronic; may decline with age','<b>Prevalence:</b> estimated ~2-4% in men; far less common/recognised in women']))+
+    block('Functional impact &amp; associated features','⚠️',ul(['Arrest, social and occupational disruption','Shame and concealment','Often co-occurs with other paraphilic interests and hypersexuality']))}, dd:{front:'Separating exposure-based arousal from other behaviour', summary:frontSummary('Distinguish intentional, arousal-driven exposure from public urination, indecent behaviour while intoxicated, manic disinhibition, or culturally misread acts.',[{label:'Rule out',val:'Mania / substance / NCD',k:'rose'}]), back:'Differential diagnosis', body:
+    block('Closely related disorders','🔍',ul(['<b>Voyeuristic disorder:</b> observing vs. exposing','<b>Pedophilic disorder:</b> consider if the target is prepubertal; use the specifier and assess carefully','<b>Frotteuristic disorder:</b> involves touching; may co-occur']))+
+    block('Distinguishing characteristics','🧭',ul(['Sexual arousal is tied to <b>exposure to an unsuspecting person</b>','Exhibitionism in consenting adult contexts is not the disorder']))+
+    block('Rule-outs','🚫',ul(['Manic/hypomanic disinhibition','Substance intoxication','Neurocognitive disorder; public urination or non-sexual indecency']))+
+    block('Comorbidities','🔗',ul(['Other paraphilic disorders','Antisocial traits, substance use, mood disorders']))+
+    callout('warn','Common pitfall','⚠','A non-sexual or intoxicated public exposure is not exhibitionistic disorder. The arousal pattern and recurrence are decisive, and the child-target specifier must be addressed.')}, et:{front:'Contributing factors to exhibitionistic interest', summary:frontSummary('A biopsychosocial interaction of arousal regulation, conditioning, and developmental context rather than any single cause.',[{label:'Model',val:'Biopsychosocial',k:'sage'}]), back:'Biopsychosocial etiology', body:
+    bio(['Possible arousal/inhibition dysregulation','Elevated sexual drive','Impulsivity-related temperament'], ['Early conditioning of arousal to exposure and the observer\'s reaction','Reinforcement by emotional charge of the act','Distorted beliefs about the encounter being harmless'], ['Difficulties with intimacy and assertiveness','Adverse or sexually charged early environment','Social isolation'])}, mg:{front:'Assessment, therapy, risk &amp; ethics', summary:frontSummary('Focus on victim safety, distress reduction, impulse control, and relational skill-building.',[{label:'1st line',val:'CBT / relapse prevention',k:'teal'},{label:'Adjunct',val:'SSRIs',k:'navy'}]), back:'Management plan', body:
+    block('Assessment','📋',ul(['Full sexual, forensic, and risk history','Clarify the target age group (child vs. adult)','Screen comorbid paraphilias, mood, and substance use']))+
+    block('Psychotherapy','🗣️',ul(['CBT targeting triggers, urges, and cognitive distortions','Relapse prevention and impulse-control strategies','Intimacy and social-skills work']))+
+    block('Pharmacological considerations','💊',ul(['SSRIs for urge intensity and co-occurring symptoms','Anti-androgen treatment for persistent high-risk cases via specialists']))+
+    block('Risk management &amp; ethics','🛡️',ul(['Structured risk assessment; safeguarding and legal duties','Transparent limits of confidentiality','Non-stigmatising, person-first engagement']))+
+    block('Prognosis','📈','<p>Improves with motivation and treatment; untreated course is often persistent and recidivism can be a concern.</p>')+
+    takeaways(['Arousal from <b>exposing</b> to an unsuspecting person','Always specify whether the target is prepubertal, mature, or both','Combine CBT, relapse prevention, and risk management'])}
+ })}, /* ============ 3. FROTTEURISTIC ============ */
+{id:'frotteuristic', name:'Frotteuristic Disorder', short:'Arousal from touching or rubbing against a non-consenting person', icon:'🚇', tint:'var(--amber-soft)', quickchips:[{label:'Duration',val:'≥6 months',k:'teal'},{label:'Setting',val:'Often crowded spaces',k:'amber'},{label:'Acts in men',val:'Up to ~30%',k:'navy'}], cards:mkCards({
+  cp:{front:'Arousal from touching/rubbing against a non-consenting person', summary:frontSummary('Sexual arousal from touching or rubbing against a non-consenting person, typically in crowded settings that allow concealment.',[{label:'Onset',val:'Late adolescence',k:'teal'},{label:'Course',val:'May decline with age',k:'amber'},{label:'Sex',val:'Predominantly male',k:'rose'}]), back:'Clinical picture', body:
+    block('DSM-5-TR criteria (summary)','📘','<p>Over at least 6 months, recurrent intense arousal from touching or rubbing against a non-consenting person, in fantasies, urges, or behaviour, plus either acting on the urges with a non-consenting person or significant distress/impairment.</p>')+
+    block('Core features','🔑',ul(['Acts typically occur in <b>crowded places</b> (transport, events) enabling escape and deniability','Brief genital or hand contact while the person appears unaware','Arousal linked to the surreptitious nature of contact']))+
+    block('Typical presentation','🩺','<p>Rarely self-disclosed; usually surfaces through legal contact. The person may report numerous acts before any detection.</p>')+
+    block('Onset, course &amp; prevalence','📈',ul(['<b>Onset:</b> often late adolescence','<b>Course:</b> may diminish with age','<b>Prevalence:</b> disorder uncertain; frotteuristic <i>acts</i> may occur in up to ~30% of adult men in the general population']))+
+    block('Functional impact &amp; associated features','⚠️',ul(['Legal consequences and victim harm','Co-occurring paraphilias common','Shame, secrecy, impaired intimate functioning']))}, dd:{front:'Touching with intent vs. incidental contact', summary:frontSummary('The central distinction is sexual intent and recurrence versus accidental contact in crowds, and ruling out disinhibition from other conditions.',[{label:'Rule out',val:'Mania / substance / NCD',k:'rose'}]), back:'Differential diagnosis', body:
+    block('Closely related disorders','🔍',ul(['<b>Exhibitionistic / voyeuristic disorders:</b> frequently co-occur','<b>Sexual assault without paraphilic arousal:</b> behaviour driven by other motives','<b>Antisocial / conduct patterns:</b> broader rule-breaking']))+
+    block('Distinguishing characteristics','🧭',ul(['Recurrent, arousal-driven, <b>surreptitious</b> contact with a non-consenting person','Incidental contact in crowds is not the disorder']))+
+    block('Rule-outs','🚫',ul(['Manic disinhibition','Substance intoxication','Neurocognitive disorder']))+
+    block('Comorbidities','🔗',ul(['Other paraphilic disorders','Hypersexuality, substance use, conduct/antisocial features']))+
+    callout('warn','Common pitfall','⚠','Accidental jostling in a crowd is not frotteurism. Look for a pattern of deliberate, arousal-motivated contact, not an isolated ambiguous event.')}, et:{front:'Contributing factors', summary:frontSummary('Best framed biopsychosocially, with arousal conditioning and opportunity interacting with predisposition and relational deficits.',[{label:'Model',val:'Biopsychosocial',k:'sage'}]), back:'Biopsychosocial etiology', body:
+    bio(['Possible arousal/inhibition dysregulation','High sexual drive','Impulsive temperament'], ['Conditioning of arousal to surreptitious contact','Reinforcement via low detection risk','Minimising distortions about victim impact'], ['Anonymity of crowded urban settings as opportunity','Limited intimacy and social skills','Adverse developmental experiences'])}, mg:{front:'Assessment, therapy, risk &amp; ethics', summary:frontSummary('Reduce harm to others, treat distress and comorbidity, and strengthen impulse control and intimacy.',[{label:'1st line',val:'CBT / relapse prevention',k:'teal'},{label:'Adjunct',val:'SSRIs',k:'navy'}]), back:'Management plan', body:
+    block('Assessment','📋',ul(['Sexual, forensic, and risk history','Map triggers, settings, and opportunity patterns','Screen comorbid paraphilias and substance use']))+
+    block('Psychotherapy','🗣️',ul(['CBT and relapse prevention focused on high-risk settings','Impulse-control and self-monitoring strategies','Social and intimacy skills development']))+
+    block('Pharmacological considerations','💊',ul(['SSRIs to reduce urge intensity','Anti-androgen therapy for persistent high-risk presentations via specialists']))+
+    block('Risk management &amp; ethics','🛡️',ul(['Victim-safety-focused risk assessment and legal duties','Avoidance planning for crowded environments','Non-judgemental, confidentiality-aware engagement']))+
+    block('Prognosis','📈','<p>Often improves with treatment engagement; may also decline with age. Untreated, recurrence is common.</p>')+
+    takeaways(['Arousal from <b>touching/rubbing</b> against a non-consenting person','Crowded settings provide concealment and opportunity','Distinguish deliberate pattern from incidental contact'])}
+ })}, /* ============ 4. SEXUAL MASOCHISM ============ */
+{id:'masochism', name:'Sexual Masochism Disorder', short:'Arousal from being made to suffer (with distress or impairment)', icon:'⛓️', tint:'var(--sage-soft)', quickchips:[{label:'Threshold',val:'Distress / impairment',k:'rose'},{label:'Duration',val:'≥6 months',k:'teal'},{label:'Specifier',val:'With asphyxiophilia',k:'amber'}], cards:mkCards({
+  cp:{front:'Arousal from being humiliated, bound, or made to suffer', summary:frontSummary('Sexual arousal from the act of being humiliated, beaten, bound, or otherwise made to suffer. Becomes a disorder only when it causes clinically significant distress or impairment.',[{label:'Onset',val:'Often early adulthood',k:'teal'},{label:'Sex ratio',val:'More balanced',k:'navy'},{label:'Self-directed',val:'No third-party harm needed',k:'sage'}]), back:'Clinical picture', body:
+    block('DSM-5-TR criteria (summary)','📘','<p>Over at least 6 months, recurrent intense arousal from the act of being humiliated, beaten, bound, or otherwise made to suffer, expressed in fantasies, urges, or behaviour, that causes clinically significant <b>distress or impairment</b>. Specify <i>with asphyxiophilia</i> if arousal involves restriction of breathing.</p>')+
+    block('Core features','🔑',ul(['Arousal centres on receiving simulated or real suffering','Often enacted with a consenting partner, so the diagnostic threshold is the person\'s own distress/impairment','Consensual interest without distress is not a disorder']))+
+    block('Typical presentation','🩺','<p>May present with distress about the interest, relationship difficulties, or after a medical emergency (e.g., hypoxic injury linked to asphyxiophilia).</p>')+
+    block('Onset, course &amp; prevalence','📈',ul(['<b>Onset:</b> interests often emerge by early adulthood','<b>Course:</b> tends to be stable; severity fluctuates','<b>Prevalence:</b> uncertain; population BDSM involvement estimates vary (single-digit percentages)']))+
+    block('Functional impact &amp; associated features','⚠️',ul(['Distress, shame, or relationship strain','Physical risk, especially with asphyxiophilia','May co-occur with other paraphilic interests']))}, dd:{front:'Consensual interest vs. diagnosable disorder', summary:frontSummary('The deciding line is whether the interest causes distress or impairment. Consensual, non-distressing masochistic interest is not a disorder.',[{label:'Key line',val:'Distress / impairment',k:'rose'},{label:'Safety',val:'Assess asphyxiophilia',k:'amber'}]), back:'Differential diagnosis', body:
+    block('Closely related conditions','🔍',ul(['<b>Sexual sadism disorder:</b> inflicting vs. receiving suffering (can co-occur)','<b>Non-suicidal self-injury:</b> not sexually motivated','<b>Borderline / trauma-related self-harm:</b> different function and context']))+
+    block('Distinguishing characteristics','🧭',ul(['Arousal is contingent on <b>being made to suffer</b>','Distress/impairment is required; consenting, non-distressing practice is excluded']))+
+    block('Rule-outs','🚫',ul(['Major depressive or trauma disorders presenting with self-harm','Substance-related disinhibition','Behaviour better explained by another condition']))+
+    block('Comorbidities','🔗',ul(['Other paraphilic disorders','Mood, anxiety, and substance use disorders']))+
+    callout('warn','Common pitfall','⚠','Pathologising consensual kink is a frequent error. Without distress, impairment, or danger, masochistic interest does not meet criteria. Always screen for asphyxiophilia given its lethality.')}, et:{front:'Contributing factors', summary:frontSummary('A biopsychosocial picture: arousal conditioning, the meaning of submission/relief, and developmental and relational context.',[{label:'Model',val:'Biopsychosocial',k:'sage'}]), back:'Biopsychosocial etiology', body:
+    bio(['Individual differences in arousal and pain-pleasure processing','Possible role of endorphin/autonomic responses','Temperamental sensation-seeking'], ['Conditioning of arousal to submission, restraint, or humiliation','Tension-reduction or escape-from-self functions','Early associations between sexuality and powerlessness'], ['Cultural scripts and subcultural communities','Relationship dynamics and partner influence','Adverse or shaming developmental experiences in some cases'])}, mg:{front:'Assessment, therapy, safety &amp; ethics', summary:frontSummary('Where the person is consenting and non-distressed, the focus is harm-reduction and respect for autonomy; where distress or danger exists, targeted therapy applies.',[{label:'1st line',val:'CBT / psychotherapy',k:'teal'},{label:'Priority',val:'Asphyxiophilia safety',k:'rose'}]), back:'Management plan', body:
+    block('Assessment','📋',ul(['Clarify distress, impairment, and physical risk','Screen specifically for asphyxiophilia','Assess comorbid mood, trauma, and substance issues']))+
+    block('Psychotherapy','🗣️',ul(['CBT for distress, shame, and self-acceptance where interest is egodystonic','Address relationship and communication difficulties','Harm-reduction and safety education when practices are risky']))+
+    block('Pharmacological considerations','💊',ul(['No specific agent; SSRIs may help comorbid depression/anxiety or reduce compulsive intensity','Pharmacology is adjunctive, not first-line for the interest itself']))+
+    block('Risk management &amp; ethics','🛡️',ul(['Respect autonomy; avoid pathologising consensual behaviour','Emphasise safety, especially around breath restriction','Manage shame with a non-judgemental stance']))+
+    block('Prognosis','📈','<p>Generally good when distress is the target and engagement is present. Asphyxiophilia carries a real risk of accidental death.</p>')+
+    takeaways(['Diagnosed only when interest causes <b>distress or impairment</b>','Consensual, non-distressing masochism is not a disorder','Always screen for asphyxiophilia owing to lethality'])}
+ })}, /* ============ 5. SEXUAL SADISM ============ */
+{id:'sadism', name:'Sexual Sadism Disorder', short:'Arousal from the suffering of another person', icon:'🔥', tint:'#F6E1DB', quickchips:[{label:'Duration',val:'≥6 months',k:'teal'},{label:'Criterion B',val:'Non-consent OR distress',k:'rose'},{label:'Forensic',val:'High-stakes risk',k:'amber'}], cards:mkCards({
+  cp:{front:'Arousal from the physical or psychological suffering of another', summary:frontSummary('Sexual arousal from the physical or psychological suffering of another person, acted on with a non-consenting individual, or causing marked distress or impairment.',[{label:'Onset',val:'Often early adulthood',k:'teal'},{label:'Course',val:'Often chronic',k:'amber'},{label:'Sex',val:'Predominantly male',k:'rose'}]), back:'Clinical picture', body:
+    block('DSM-5-TR criteria (summary)','📘','<p>Over at least 6 months, recurrent intense arousal from the physical or psychological suffering of another person, in fantasies, urges, or behaviour, plus either acting on these urges with a non-consenting person or clinically significant distress/impairment.</p>')+
+    block('Core features','🔑',ul(['Arousal depends on another\'s <b>suffering</b>, humiliation, or pain','May be expressed with consenting partners (then threshold is distress/impairment) or non-consenting victims (then it is harm-defined)','Severity ranges widely, from fantasy to serious violence']))+
+    block('Typical presentation','🩺','<p>Consensual presentations may surface as distress; coercive presentations usually surface forensically. A subset relates to sexually violent offending.</p>')+
+    block('Onset, course &amp; prevalence','📈',ul(['<b>Onset:</b> typically by early adulthood','<b>Course:</b> tends to be chronic','<b>Prevalence:</b> uncertain in the community; among incarcerated sexual offenders, estimates vary widely (≈2-30%)']))+
+    block('Functional impact &amp; associated features','⚠️',ul(['Severe potential harm to others','Distress and relational impairment','Associations with other paraphilias and, in some, antisocial traits']))}, dd:{front:'Sadistic arousal vs. instrumental violence', summary:frontSummary('Distinguish arousal genuinely contingent on suffering from violence used instrumentally, and from consensual, non-distressing dominance interest.',[{label:'Key',val:'Is suffering the arousal cue?',k:'teal'},{label:'Rule out',val:'Antisocial / instrumental',k:'rose'}]), back:'Differential diagnosis', body:
+    block('Closely related conditions','🔍',ul(['<b>Sexual masochism disorder:</b> can co-occur (sadomasochism)','<b>Antisocial personality disorder:</b> violence without sexual arousal to suffering','<b>Coercive/aggressive offending:</b> may be motivated by power or anger, not paraphilic arousal']))+
+    block('Distinguishing characteristics','🧭',ul(['Arousal is specifically <b>contingent on the suffering of another</b>','Consensual dominance without distress, impairment, or harm is not the disorder']))+
+    block('Rule-outs','🚫',ul(['Instrumental violence in antisocial patterns','Psychotic or manic states','Substance-related disinhibition']))+
+    block('Comorbidities','🔗',ul(['Other paraphilic disorders','Antisocial/psychopathic traits in forensic samples','Substance use disorders']))+
+    callout('warn','Common pitfall','⚠','Not all sexual violence reflects sexual sadism disorder, and consensual BDSM is not sadism disorder. Over-diagnosis in forensic settings can have major legal consequences; anchor the diagnosis in arousal to suffering.')}, et:{front:'Contributing factors', summary:frontSummary('Biopsychosocial, with particular attention to arousal conditioning, empathy deficits, and developmental adversity in some individuals.',[{label:'Model',val:'Biopsychosocial',k:'sage'}]), back:'Biopsychosocial etiology', body:
+    bio(['Possible differences in arousal regulation and empathy-related processing','High sexual drive as amplifier','Temperamental callousness in a subset'], ['Conditioning of arousal to others\' suffering','Reinforced dominance/control scripts','Distorted cognitions justifying harm'], ['Exposure to violence or abuse in development','Cultural and media scripts','Antisocial peer or relational contexts in some cases'])}, mg:{front:'Assessment, therapy, risk &amp; ethics', summary:frontSummary('Public safety and structured risk management come first, alongside therapy targeting arousal, cognition, and (where relevant) offending.',[{label:'Priority',val:'Risk to others',k:'rose'},{label:'1st line',val:'CBT + relapse prevention',k:'teal'},{label:'Severe',val:'Anti-androgens',k:'amber'}]), back:'Management plan', body:
+    block('Assessment','📋',ul(['Detailed forensic, sexual, and violence history','Structured/actuarial risk assessment for harm to others','Assess antisocial traits and comorbidity']))+
+    block('Psychotherapy','🗣️',ul(['CBT, relapse prevention, and victim-empathy work','Address cognitive distortions and arousal management','Often delivered within structured forensic programmes']))+
+    block('Pharmacological considerations','💊',ul(['SSRIs for lower-severity cases or comorbidity','Anti-androgen / GnRH-agonist treatment for high-risk individuals with appropriate consent and monitoring']))+
+    block('Risk management &amp; ethics','🛡️',ul(['Safety of others overrides; clear duties to warn/protect where applicable','Careful, evidence-based diagnosis given legal stakes','Balance autonomy, consent limits, and least-restrictive principles']))+
+    block('Prognosis','📈','<p>Guarded where coercive behaviour and antisocial traits are present; better in motivated, consensual, distress-driven presentations.</p>')+
+    takeaways(['Arousal is contingent on <b>another\'s suffering</b>','Criterion B = non-consenting acts <i>or</i> distress/impairment','Diagnose carefully, not all sexual violence is sadism disorder'])}
+ })}, /* ============ 6. PEDOPHILIC ============ */
+{id:'pedophilic', name:'Pedophilic Disorder', short:'Sexual attraction to prepubertal children (with criteria met)', icon:'🛡️', tint:'var(--navy-soft)', quickchips:[{label:'Target',val:'Generally ≤13 yrs',k:'navy'},{label:'Age req.',val:'≥16 &amp; ≥5 yrs older',k:'rose'},{label:'Duration',val:'≥6 months',k:'teal'}], cards:mkCards({
+  cp:{front:'Sexual attraction to prepubertal children meeting diagnostic criteria', summary:frontSummary('Recurrent, intense sexual arousal involving prepubertal children, where the person has acted on the urges or experiences marked distress or interpersonal difficulty. A safeguarding-critical diagnosis requiring careful, non-sensational handling.',[{label:'Onset',val:'Around puberty',k:'teal'},{label:'Course',val:'Lifelong attraction; behaviour modifiable',k:'amber'},{label:'Prevalence',val:'~3-5% of men (est.)',k:'navy'}]), back:'Clinical picture', body:
+    block('DSM-5-TR criteria (summary)','📘','<p>Over at least 6 months, recurrent intense arousal involving sexual activity with a prepubertal child (generally age 13 or younger), in fantasies, urges, or behaviour; the person has <b>acted on</b> these urges, or they cause <b>marked distress or interpersonal difficulty</b>; and the person is at least 16 years and at least 5 years older than the child. Specify exclusive vs. nonexclusive type, attraction to males/females/both, and whether limited to incest.</p>')+
+    block('Core features','🔑',ul(['Attraction is directed at <b>prepubertal</b> children (vs. pubescent/post-pubescent)','Diagnosis can apply on the basis of acting on urges <i>or</i> distress/interpersonal difficulty','Attraction may be lifelong, but behaviour is the modifiable risk']))+
+    block('Typical presentation','🩺','<p>Some present with distress and a wish not to offend; others are identified through offending. Honest disclosure is often inhibited by stigma and legal fear.</p>')+
+    block('Onset, course &amp; prevalence','📈',ul(['<b>Onset:</b> attraction commonly recognised around puberty','<b>Course:</b> the attraction tends to be stable over the lifespan','<b>Prevalence:</b> difficult to establish; estimates around 3-5% of men, lower in women']))+
+    block('Functional impact &amp; associated features','⚠️',ul(['Profound legal, social, and safeguarding implications','High distress in non-offending, help-seeking individuals','Comorbid mood, anxiety, substance use, and other paraphilias']))}, dd:{front:'Careful diagnosis: attraction, age, and alternatives', summary:frontSummary('Differentiate pedophilic disorder from attraction to pubescent minors, from offending without pedophilic arousal, and from disinhibition due to other conditions.',[{label:'Distinguish',val:'Prepubertal vs. pubescent',k:'navy'},{label:'Rule out',val:'Antisocial / NCD / mania',k:'rose'}]), back:'Differential diagnosis', body:
+    block('Closely related considerations','🔍',ul(['<b>Attraction to pubescent minors (hebephilia):</b> not a separate DSM-5-TR diagnosis; assess carefully','<b>Antisocial/opportunistic offending:</b> contact offences without pedophilic arousal','<b>Other paraphilic disorders:</b> may co-occur']))+
+    block('Distinguishing characteristics','🧭',ul(['Arousal is specifically toward <b>prepubertal</b> children','Not all child sexual offending reflects pedophilic disorder, and not all pedophilic attraction leads to offending']))+
+    block('Rule-outs','🚫',ul(['Major neurocognitive disorder with disinhibition','Manic episode or psychosis','Substance intoxication; intellectual disability affecting judgement']))+
+    block('Comorbidities','🔗',ul(['Mood, anxiety, and substance use disorders','Other paraphilias','Personality pathology in some forensic samples']))+
+    callout('warn','Common pitfall','⚠','Conflating attraction with offending, in either direction, is a serious error. The diagnosis rests on prepubertal arousal plus acting-on or distress/interpersonal difficulty, not on offence labels alone.')}, et:{front:'Contributing factors', summary:frontSummary('Best understood biopsychosocially. Note: explaining etiology never excuses harmful behaviour; management still centres on child safety.',[{label:'Model',val:'Biopsychosocial',k:'sage'}]), back:'Biopsychosocial etiology', body:
+    bio(['Neurodevelopmental correlates (e.g., differences in brain structure/function in research samples)','Higher rates of childhood head injury and lower IQ in some studies','Possible atypical sexual-orientation-like development of age preference'], ['Conditioning and early sexual experiences','Cognitive distortions minimising harm','Emotional congruence with children; intimacy deficits'], ['Own childhood abuse in a subset (not deterministic)','Social isolation and poor adult relationships','Environmental access and opportunity'])}, mg:{front:'Assessment, therapy, risk &amp; ethics', summary:frontSummary('Child protection is the overriding priority. Evidence-based care emphasises behavioural control, relapse prevention, and, where indicated, pharmacology, including for non-offending help-seekers.',[{label:'Priority',val:'Child safeguarding',k:'rose'},{label:'1st line',val:'CBT / relapse prevention',k:'teal'},{label:'Severe',val:'Anti-androgens',k:'amber'}]), back:'Management plan', body:
+    block('Assessment','📋',ul(['Thorough sexual, developmental, and forensic history','Structured risk assessment for child sexual offending','Distinguish offending risk from the attraction itself; screen comorbidity']))+
+    block('Psychotherapy','🗣️',ul(['CBT and relapse prevention focused on behavioural control and triggers','Cognitive restructuring and victim-empathy work','Support for non-offending, distressed individuals (e.g., prevention-oriented programmes)']))+
+    block('Pharmacological considerations','💊',ul(['SSRIs to reduce urge intensity and treat comorbidity','Anti-androgen / GnRH-agonist therapy for high-risk cases, with informed consent and medical monitoring']))+
+    block('Risk management &amp; ethics','🛡️',ul(['Mandatory reporting and child-protection duties','Reduce stigma to enable help-seeking before any harm occurs','Balance the individual\'s rights while keeping child safety the priority']))+
+    block('Prognosis','📈','<p>The underlying attraction is generally enduring, but offending risk can be meaningfully reduced with treatment, monitoring, and support.</p>')+
+    takeaways(['Attraction is to <b>prepubertal</b> children; age criteria (≥16 and ≥5 years older) apply','Diagnosable via acting-on <i>or</i> distress/interpersonal difficulty','Attraction is stable, but <b>behaviour and risk are modifiable</b>, child safety comes first'])}
+ })}, /* ============ 7. FETISHISTIC ============ */
+{id:'fetishistic', name:'Fetishistic Disorder', short:'Arousal to objects or specific body parts (with distress/impairment)', icon:'👠', tint:'#F6E5E3', quickchips:[{label:'Threshold',val:'Distress / impairment',k:'rose'},{label:'Duration',val:'≥6 months',k:'teal'},{label:'Excludes',val:'Cross-dressing / sex aids',k:'amber'}], cards:mkCards({
+  cp:{front:'Arousal to nonliving objects or specific non-genital body parts', summary:frontSummary('Sexual arousal from nonliving objects or a highly specific focus on non-genital body part(s), causing clinically significant distress or impairment.',[{label:'Onset',val:'Often by adolescence',k:'teal'},{label:'Course',val:'Tends to be stable',k:'amber'},{label:'Sex',val:'Predominantly male',k:'rose'}]), back:'Clinical picture', body:
+    block('DSM-5-TR criteria (summary)','📘','<p>Over at least 6 months, recurrent intense arousal from either nonliving objects or a highly specific focus on non-genital body part(s), in fantasies, urges, or behaviour, causing clinically significant <b>distress or impairment</b>. The objects are not limited to clothing used in cross-dressing (transvestic disorder) or devices designed for tactile genital stimulation (e.g., a vibrator). Specify the body part(s) or object(s) and the setting.</p>')+
+    block('Core features','🔑',ul(['Arousal is anchored to a specific object (e.g., footwear, rubber) or body part (e.g., feet)','The focus is often necessary for satisfactory arousal','Many people have fetishistic interests without distress, those are not disorders']))+
+    block('Typical presentation','🩺','<p>Usually presents only when the interest causes personal distress, relationship conflict, or functional interference.</p>')+
+    block('Onset, course &amp; prevalence','📈',ul(['<b>Onset:</b> interests frequently emerge around puberty/adolescence','<b>Course:</b> typically stable and enduring','<b>Prevalence:</b> fetishistic interests are common; the <i>disorder</i> is uncommon']))+
+    block('Functional impact &amp; associated features','⚠️',ul(['Distress, shame, or relationship difficulty','Possible interference with reciprocal intimacy','May co-occur with other paraphilic interests']))}, dd:{front:'Interest vs. disorder; and overlapping categories', summary:frontSummary('Decide first whether distress/impairment exists, then separate fetishistic disorder from transvestic disorder and from ordinary preferences or sex-aid use.',[{label:'Key line',val:'Distress / impairment',k:'rose'},{label:'Exclusions',val:'Transvestic / vibrators',k:'amber'}]), back:'Differential diagnosis', body:
+    block('Closely related disorders','🔍',ul(['<b>Transvestic disorder:</b> arousal from cross-dressing is diagnosed there, not here','<b>Other paraphilic disorders:</b> may co-occur','<b>Normative sexual preferences:</b> not disorders absent distress/impairment']))+
+    block('Distinguishing characteristics','🧭',ul(['Focus on a <b>nonliving object</b> or <b>non-genital body part</b>','Excludes cross-dressing garments and genital-stimulation devices by definition']))+
+    block('Rule-outs','🚫',ul(['Behaviour better explained by another disorder','Substance- or mania-related changes in sexual behaviour']))+
+    block('Comorbidities','🔗',ul(['Other paraphilic disorders','Anxiety, depressive, and obsessive-compulsive spectrum features in some']))+
+    callout('warn','Common pitfall','⚠','The most common error is diagnosing a harmless preference as a disorder. Without distress or impairment, fetishistic interest is not pathological. Also remember the explicit exclusions.')}, et:{front:'Contributing factors', summary:frontSummary('A biopsychosocial account centred on early arousal conditioning and learning, with developmental and cultural modulation.',[{label:'Model',val:'Biopsychosocial',k:'sage'}]), back:'Biopsychosocial etiology', body:
+    bio(['Individual differences in arousal conditioning','Possible cross-wiring/associative learning of arousal cues','Temperamental factors'], ['Classical conditioning of arousal to an object/body part','Reinforcement through repeated pairing with orgasm','Cognitive elaboration of the cue over time'], ['Early formative experiences and exposure','Cultural and subcultural meanings of objects','Relational context shaping expression'])}, mg:{front:'Assessment, therapy &amp; ethics', summary:frontSummary('When egosyntonic and harmless, no treatment is indicated; when distressing or impairing, therapy targets distress, integration, and relationships.',[{label:'1st line',val:'CBT / sex therapy',k:'teal'},{label:'Stance',val:'Autonomy &amp; acceptance',k:'sage'}]), back:'Management plan', body:
+    block('Assessment','📋',ul(['Clarify whether genuine distress or impairment is present','Assess relationship impact and the person\'s own goals','Screen comorbid mood/anxiety conditions']))+
+    block('Psychotherapy','🗣️',ul(['CBT for distress, shame, and cognitive appraisals','Couples/sex therapy to integrate the interest where a partner is involved','Acceptance-oriented approaches when interest is harmless']))+
+    block('Pharmacological considerations','💊',ul(['No specific medication; SSRIs may help comorbid anxiety/depression or compulsive intensity','Pharmacology is adjunctive']))+
+    block('Risk management &amp; ethics','🛡️',ul(['Respect autonomy; avoid pathologising consensual, harmless interest','Focus on the person\'s distress and relational goals','Non-judgemental, destigmatising stance']))+
+    block('Prognosis','📈','<p>Good; many do well with distress-focused therapy, and harmless interests need no intervention.</p>')+
+    takeaways(['Diagnosed only with <b>distress or impairment</b>','Excludes cross-dressing garments and genital-stimulation devices','Harmless fetishistic interest is not a disorder'])}
+ })}, /* ============ 8. TRANSVESTIC ============ */
+{id:'transvestic', name:'Transvestic Disorder', short:'Arousal from cross-dressing (with distress/impairment)', icon:'🎭', tint:'var(--teal-soft)', quickchips:[{label:'Threshold',val:'Distress / impairment',k:'rose'},{label:'Duration',val:'≥6 months',k:'teal'},{label:'Specifiers',val:'Fetishism · autogynephilia',k:'amber'}], cards:mkCards({
+  cp:{front:'Arousal from cross-dressing, with distress or impairment', summary:frontSummary('Sexual arousal from cross-dressing that causes clinically significant distress or impairment. The arousal, not cross-dressing or gender identity per se, defines the condition.',[{label:'Onset',val:'Often childhood/adolescence',k:'teal'},{label:'Most studied in',val:'Heterosexual men',k:'navy'},{label:'Course',val:'Often waxes &amp; wanes',k:'amber'}]), back:'Clinical picture', body:
+    block('DSM-5-TR criteria (summary)','📘','<p>Over at least 6 months, recurrent intense arousal from cross-dressing, in fantasies, urges, or behaviour, causing clinically significant <b>distress or impairment</b>. Specify <i>with fetishism</i> (arousal to fabrics/materials/garments) and/or <i>with autogynephilia</i> (arousal to thoughts/images of oneself as female). Course specifiers note remission and being in a controlled environment.</p>')+
+    block('Core features','🔑',ul(['Sexual <b>arousal</b> is tied to cross-dressing','Most described in heterosexual men, though not exclusively','Cross-dressing without distress, and gender-identity-related dressing, are not this disorder']))+
+    block('Typical presentation','🩺','<p>Often presents with distress, secrecy, relationship conflict, or guilt rather than the behaviour itself; some seek help around acceptance and disclosure.</p>')+
+    block('Onset, course &amp; prevalence','📈',ul(['<b>Onset:</b> arousal often begins in childhood or adolescence','<b>Course:</b> commonly fluctuating; distress may rise and fall','<b>Prevalence:</b> uncertain; cross-dressing is more common than the diagnosable disorder']))+
+    block('Functional impact &amp; associated features','⚠️',ul(['Shame, secrecy, and relationship strain','Distress sometimes worsened by stigma','May co-occur with fetishistic interests']))}, dd:{front:'Not gender dysphoria, and not non-distressing cross-dressing', summary:frontSummary('The main distinctions are from gender dysphoria, from non-distressing transvestism, and from fetishistic disorder. Mislabelling gender identity as a paraphilia is a serious error.',[{label:'Distinguish',val:'Gender dysphoria',k:'rose'},{label:'Distinguish',val:'Fetishistic disorder',k:'amber'}]), back:'Differential diagnosis', body:
+    block('Closely related conditions','🔍',ul(['<b>Gender dysphoria:</b> driven by gender-identity incongruence, not by sexual arousal to cross-dressing','<b>Fetishistic disorder:</b> arousal to specific garments/materials without the cross-dressing focus','<b>Non-distressing cross-dressing:</b> a behaviour, not a disorder']))+
+    block('Distinguishing characteristics','🧭',ul(['Defined by <b>sexual arousal</b> from cross-dressing <i>plus</i> distress/impairment','Cross-dressing for identity, comfort, or expression is not, by itself, this disorder']))+
+    block('Rule-outs','🚫',ul(['Gender dysphoria as the primary explanation','Cultural or performative cross-dressing','Behaviour better explained by another condition']))+
+    block('Comorbidities','🔗',ul(['Fetishistic interests','Mood and anxiety symptoms, sometimes stigma-related']))+
+    callout('warn','Common pitfall','⚠','Pathologising gender diversity is the most important error to avoid. Transvestic disorder requires sexual arousal <i>and</i> distress/impairment; it is not a statement about gender identity, orientation, or expression.')}, et:{front:'Contributing factors', summary:frontSummary('Understood biopsychosocially, with arousal conditioning central and sociocultural context (including minority stress) shaping distress.',[{label:'Model',val:'Biopsychosocial',k:'sage'}]), back:'Biopsychosocial etiology', body:
+    bio(['Individual differences in arousal conditioning','Possible interaction with broader sexual/gendered arousal patterns','Temperamental factors'], ['Conditioning of arousal to cross-dressing cues','Reinforcement via repeated pairing with sexual response','Guilt-arousal cycles that can intensify distress'], ['Cultural gender norms and stigma amplifying distress','Secrecy and lack of acceptance in relationships','Minority stress as a distress driver rather than a cause of the interest'])}, mg:{front:'Assessment, therapy &amp; ethics', summary:frontSummary('Care is distress-focused and affirming: reduce shame, support disclosure and relationships, and never aim to alter gender identity or harmless behaviour.',[{label:'1st line',val:'CBT / supportive therapy',k:'teal'},{label:'Stance',val:'Affirming, anti-stigma',k:'sage'}]), back:'Management plan', body:
+    block('Assessment','📋',ul(['Clarify arousal pattern, distress, and impairment','Carefully differentiate from gender dysphoria','Assess relationship context and comorbidity']))+
+    block('Psychotherapy','🗣️',ul(['CBT and supportive therapy for distress, shame, and self-acceptance','Couples work around disclosure and intimacy','Address internalised stigma rather than the behaviour itself']))+
+    block('Pharmacological considerations','💊',ul(['No specific agent; SSRIs may help comorbid anxiety/depression','Pharmacology is adjunctive, not aimed at the interest']))+
+    block('Risk management &amp; ethics','🛡️',ul(['Affirm gender identity and autonomy; avoid conversion-style aims','Target distress and functioning, not consensual behaviour','Address stigma as a key driver of suffering']))+
+    block('Prognosis','📈','<p>Generally favourable when therapy targets distress and acceptance; reducing stigma and improving relationships often resolves the clinical concern.</p>')+
+    takeaways(['Requires <b>sexual arousal</b> from cross-dressing <i>plus</i> distress/impairment','Distinct from gender dysphoria and from non-distressing cross-dressing','Affirming, anti-stigma, distress-focused care'])}
+ })}
+
+];
+
+/* ---------- CASE CHALLENGE DECK ---------- */
+const sc=(parts)=>parts.map(([l,v])=>`<b>${l}:</b> ${v}`).join('<br>');
+DATA.cases = [
+
+{id:'c1', no:1, level:'Beginner', dx:'Voyeuristic Disorder', front:sc([['Age','26, male'],['Presenting concern','Referred after being found observing a neighbour through a window'],['History','Reports several years of arousing fantasies and repeated covert watching of unsuspecting people'],['Observations','Anxious, embarrassed; describes urges as hard to resist'],['Context','Single, socially isolated, no prior contact offences']]), clues:'Recurrent arousal specifically to watching <b>unsuspecting</b> people, sustained over years, acted upon with non-consenting individuals, in an adult (≥18).', diff:'Exhibitionistic disorder (exposing vs. observing) and normative interest in explicit material involving consenting adults were considered and do not fit the unsuspecting-target pattern.', reasoning:'Meets DSM-5-TR voyeuristic criteria: ≥6 months of arousal to observing unsuspecting persons, acted on with non-consenting individuals, age ≥18. The covert, surprise-dependent quality is decisive.'}, {id:'c2', no:2, level:'Beginner', dx:'Exhibitionistic Disorder', front:sc([['Age','31, male'],['Presenting concern','Court-mandated assessment after exposing genitals to strangers in a park'],['History','Describes recurrent urges to expose to unsuspecting adults, with arousal from their startled reaction'],['Observations','Cooperative, minimises harm to others'],['Context','Employed; pattern of similar incidents over two years']]), clues:'Arousal tied to <b>exposing</b> genitals to unsuspecting persons and to their shock; recurrent and acted upon.', diff:'Public intoxication/indecency and manic disinhibition were excluded; behaviour is planned, sober, and arousal-driven. Target is adults, so the prepubertal specifier does not apply.', reasoning:'DSM-5-TR exhibitionistic disorder: ≥6 months of arousal from exposure to unsuspecting persons, acted upon. Specify "to physically mature individuals." Cognitive distortions minimising harm are a treatment target.'}, {id:'c3', no:3, level:'Intermediate', dx:'Frotteuristic Disorder', front:sc([['Age','24, male'],['Presenting concern','Detained for touching commuters on a crowded train'],['History','Admits repeated, deliberate rubbing against unsuspecting people in packed transport over time, finding the secrecy arousing'],['Observations','Guarded; rationalises acts as "accidental"'],['Context','Few intimate relationships; denies other offences']]), clues:'Deliberate, recurrent, arousal-driven <b>touching/rubbing</b> against non-consenting people in crowded settings enabling concealment.', diff:'Incidental crowd contact and instrumental/antisocial assault were considered; the pattern of repeated, surreptitious, arousal-motivated contact distinguishes frotteurism.', reasoning:'Meets DSM-5-TR frotteuristic criteria: ≥6 months of arousal from touching a non-consenting person, acted upon. The crowded-setting concealment and deliberate recurrence separate it from accidental contact.'}, {id:'c4', no:4, level:'Intermediate', dx:'Sexual Masochism Disorder', front:sc([['Age','38, female'],['Presenting concern','Self-referred for distress about her sexual interests'],['History','Long-standing arousal from being bound and humiliated; increasingly preoccupied, with shame and avoidance of relationships'],['Observations','Tearful, describes significant guilt and functional interference'],['Context','Interest enacted privately; reports it is interfering with work and intimacy']]), clues:'Arousal from <b>being made to suffer</b>, now causing <b>clinically significant distress and impairment</b>, the threshold for disorder.', diff:'Consensual, non-distressing masochism (not a disorder) and trauma-related self-harm were considered; here the sexual arousal pattern plus distress/impairment meet criteria.', reasoning:'DSM-5-TR sexual masochism disorder: ≥6 months of masochistic arousal causing distress/impairment. Because the interest is self-directed, the distress/impairment criterion, clearly present, is what makes it diagnosable. Screen for asphyxiophilia.'}, {id:'c5', no:5, level:'Advanced', dx:'No disorder (consensual, non-distressing interest)', front:sc([['Age','34, couple'],['Presenting concern','Attend therapy for unrelated communication issues; disclose consensual BDSM practices'],['History','Both partners describe long-term, consensual, safety-conscious masochistic/sadistic play with clear negotiation and aftercare'],['Observations','No distress about the interest itself; no impairment'],['Context','Stable relationship; no harm to non-consenting others']]), clues:'Atypical sexual interest that is <b>consensual</b> and causes <b>no distress, impairment, or harm</b>, so it is <b>not</b> a paraphilic disorder.', diff:'Sexual masochism and sadism <i>disorders</i> were considered and excluded precisely because the defining thresholds (distress/impairment; non-consent/harm) are absent.', reasoning:'A key teaching trap: a paraphilic interest is not a disorder without distress, impairment, or harm to others. Pathologising consensual kink is a diagnostic error. Address only the presenting communication concern.'}, {id:'c6', no:6, level:'Advanced', dx:'Sexual Sadism Disorder', front:sc([['Age','42, male'],['Presenting concern','Forensic evaluation following a sexual offence involving deliberate infliction of suffering'],['History','Reports long-standing arousal contingent on a victim\'s fear and pain; acted on with a non-consenting person'],['Observations','Limited remorse; some antisocial features'],['Context','Prior similar concerns documented']]), clues:'Arousal <b>contingent on another\'s suffering</b>, acted on with a <b>non-consenting</b> person, meeting Criterion B via harm.', diff:'Instrumental/antisocial violence without sexual arousal to suffering, and consensual dominance, were excluded. Comorbid antisocial traits are noted but distinct from the paraphilic arousal.', reasoning:'DSM-5-TR sexual sadism disorder: ≥6 months of arousal to suffering, acted upon with a non-consenting person. Diagnosis must rest on arousal to suffering, not the offence label alone, given the forensic stakes. Structured risk assessment is necessary.'}, {id:'c7', no:7, level:'Advanced', dx:'Pedophilic Disorder', front:sc([['Age','29, male'],['Presenting concern','Voluntarily seeks help, distressed by recurrent sexual attraction to prepubertal children'],['History','Reports the attraction since adolescence; has never acted on it and is frightened of doing so'],['Observations','High distress, motivated, help-seeking'],['Context','Employed, socially isolated, no offence history']]), clues:'Recurrent arousal toward <b>prepubertal children</b> for ≥6 months, causing <b>marked distress</b>, in a person ≥16 and ≥5 years older.', diff:'Attraction to pubescent minors and offending without pedophilic arousal were considered; here the target is prepubertal and the person is non-offending but distressed.', reasoning:'DSM-5-TR pedophilic disorder can be diagnosed via the distress/interpersonal-difficulty pathway even without offending. This help-seeking, non-offending presentation is exactly where prevention-oriented, non-stigmatising care reduces risk. Attraction is enduring; behaviour/risk are modifiable.'}, {id:'c8', no:8, level:'Beginner', dx:'Fetishistic Disorder', front:sc([['Age','45, male'],['Presenting concern','Seeks help for distress and relationship conflict'],['History','Arousal strongly dependent on a specific nonliving object; partner distressed, and he feels unable to be aroused otherwise, causing guilt'],['Observations','Embarrassed; reports impairment in intimacy'],['Context','Long-term relationship under strain']]), clues:'Arousal anchored to a <b>nonliving object</b>, necessary for arousal, now causing <b>distress and relational impairment</b>.', diff:'Harmless fetishistic interest (no distress = no disorder) and transvestic disorder (cross-dressing) were excluded; the object is not cross-dressing clothing or a genital-stimulation device.', reasoning:'DSM-5-TR fetishistic disorder: ≥6 months of arousal to a nonliving object causing distress/impairment, with the specific exclusions not met. Couples/sex therapy to integrate the interest is appropriate.'}, {id:'c9', no:9, level:'Intermediate', dx:'Transvestic Disorder', front:sc([['Age','40, male, heterosexual'],['Presenting concern','Distress and secrecy about sexual arousal when cross-dressing'],['History','Describes recurrent arousal from cross-dressing since adolescence; identifies as male, with no desire to live as another gender; experiences guilt and marital conflict'],['Observations','Ashamed; distressed by the secrecy'],['Context','Married; partner recently discovered the behaviour']]), clues:'<b>Sexual arousal</b> from cross-dressing <i>plus</i> <b>distress/impairment</b>; identifies as male with no gender-identity incongruence.', diff:'Gender dysphoria (identity-driven, not arousal-driven) and non-distressing cross-dressing were excluded. Fetishistic disorder is distinguished by the cross-dressing focus.', reasoning:'DSM-5-TR transvestic disorder: ≥6 months of arousal from cross-dressing causing distress/impairment. Specify with fetishism/autogynephilia as relevant. Care targets distress, shame, and the relationship, never gender identity.'}, {id:'c10', no:10, level:'Advanced', dx:'Gender Dysphoria (not a paraphilic disorder)', front:sc([['Age','27, assigned male at birth'],['Presenting concern','Persistent distress about incongruence between experienced gender and assigned sex'],['History','Long-standing wish to live as a woman; cross-dressing is about identity and congruence, not sexual arousal'],['Observations','Distress centred on gender identity, relieved by social transition steps'],['Context','Seeking gender-affirming support']]), clues:'Cross-dressing is <b>identity-driven, not arousal-driven</b>; distress arises from gender incongruence, pointing to gender dysphoria, not a paraphilia.', diff:'Transvestic disorder was explicitly excluded: there is no sexual arousal to cross-dressing. The presentation is about gender identity and congruence.', reasoning:'A critical anti-stigma trap. Gender dysphoria is not a paraphilic disorder. Misclassifying gender diversity as transvestic disorder is a serious error; affirming, identity-respecting care is indicated.'}, {id:'c11', no:11, level:'Advanced', dx:'Bipolar I (manic episode), rule out paraphilic disorder', front:sc([['Age','35, male'],['Presenting concern','Brought in after exposing himself in public during a period of grandiosity and reduced sleep'],['History','No prior history of exhibitionistic urges; current episode features elevated mood, rapid speech, impulsivity, and overspending'],['Observations','Pressured speech, grandiose, minimal sleep'],['Context','Behaviour emerged abruptly with the mood episode']]), clues:'Sexual disinhibition appears only <b>during a manic episode</b>, with no prior paraphilic pattern, a <b>rule-out</b>, not exhibitionistic disorder.', diff:'Exhibitionistic disorder requires a ≥6-month arousal pattern; here the behaviour is state-dependent and better explained by mania.', reasoning:'DSM-5-TR cautions against diagnosing a paraphilic disorder when behaviour is better explained by another condition. Treat the manic episode; the exposure is a symptom of disinhibition, not a stable paraphilic disorder.'}, {id:'c12', no:12, level:'Intermediate', dx:'No disorder (non-distressing fetishistic interest)', front:sc([['Age','30, male'],['Presenting concern','Comes for an unrelated health-anxiety issue; mentions a long-standing fetishistic interest'],['History','Describes arousal to a specific material; the interest is integrated, consensual, and causes no distress or impairment'],['Observations','Comfortable discussing it; no shame or dysfunction'],['Context','Satisfying relationship; partner is aware and accepting']]), clues:'A fetishistic <b>interest</b> that is egosyntonic, consensual, and causes <b>no distress or impairment</b>, therefore <b>not</b> fetishistic disorder.', diff:'Fetishistic disorder was considered and excluded because the distress/impairment threshold is absent. The interest is a normal variation here.', reasoning:'Reinforces the paraphilia-versus-disorder distinction: interest without distress, impairment, or harm is not pathology. Focus clinical attention on the actual presenting concern (health anxiety).'}
+
+];
+
+/* ============================================================
+   MONOLINE SVG ICON SET (clinical / textbook style)
+   ============================================================ */
+function svg(name){
+  const P={
+    folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>', book:'<path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 0-2 2z"/><path d="M18 6H8"/><path d="M16 10H8"/>', scales:'<path d="M12 4v16M7 20h10M4 9h16"/><path d="M8 4.5l-4 4.5a3 3 0 0 0 6 0z"/><path d="M16 4.5l4 4.5a3 3 0 0 1-6 0z"/>', flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 3 2 3H5"/>', clipboard:'<rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 12l2 2 4-4"/>', lightbulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5.6 1.2.6 2.2h6c0-1 0-1.7.6-2.2A6 6 0 0 0 12 3z"/>', magnifier:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>', archive:'<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M9 12h6"/>', bookmark:'<path d="M7 4h10v16l-5-3.5L7 20z"/>', tree:'<circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v3M12 10H6v7M12 10h6v7"/>', people:'<circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.8"/><path d="M20.5 20a5.5 5.5 0 0 0-4-5.3"/>', brain:'<path d="M12 5a3 3 0 0 0-5 2 3 3 0 0 0-1.2 5.4A3 3 0 0 0 7 18a3 3 0 0 0 5 .6z"/><path d="M12 5a3 3 0 0 1 5 2 3 3 0 0 1 1.2 5.4A3 3 0 0 1 17 18a3 3 0 0 1-5 .6z"/><path d="M12 5v14"/>', dna:'<path d="M7 3c0 5 10 7 10 13M17 3c0 5-10 7-10 13M8 6h8M8.6 9h6.8M9 18h6M8.6 15h6.8"/>', notes:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/>', eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.5"/>', shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>', pathway:'<circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h6a2 2 0 0 1 2 2v8M6 8v6"/>'
+  };
+  return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[name]||P.notes}</svg>`;
+}
+const DICON={voyeuristic:'eye',exhibitionistic:'notes',frotteuristic:'people',masochism:'folder',sadism:'flag',pedophilic:'shield',fetishistic:'archive',transvestic:'bookmark'};
+
+/* ============================================================
+   HELPERS (function declarations, hoisted; used by DATA above too)
+   ============================================================ */
+function chips(list){return `<div class="chips">${list.map(c=>`<span class="chip ${c.k||''}"><b>${c.label}:</b> ${c.val}</span>`).join('')}</div>`}
+function ul(items){return `<ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`}
+function block(title,icon,html){return `<div class="block"><h4><span class="bmark"></span>${title}</h4>${html}</div>`}
+function callout(type,title,icon,text){
+  const CALL={
+    dsm:{l:'DSM Note',i:'book'}, pearl:{l:'Clinical Pearl',i:'lightbulb'}, tip:{l:'Assessment Tip',i:'clipboard'}, ethics:{l:'Ethical Consideration',i:'scales'}, warn:{l:'Differential Flag',i:'flag'}, takeaway:{l:'Key Takeaways',i:'bookmark'}
+  };
+  const m=CALL[type]||{l:title,i:'notes'};
+  return `<div class="callout ${type}"><span class="anno-tag">${svg(m.i)} ${m.l}</span><div class="anno-body"><b>${title}.</b> ${text}</div></div>`;
+}
+
+/* ============================================================
+   DESCRIPTION CARD CONTENT (Card 1 of each disorder)
+   ============================================================ */
+DATA.descriptions = {
+ voyeuristic:{overview:'Sexual arousal driven by secretly observing an unsuspecting person who is naked, undressing, or engaged in sexual activity. The defining feature is that the observed person is unaware.', dsm:'A DSM-5-TR paraphilic disorder. Requires this arousal for ≥6 months, with the person having either acted on the urges with a non-consenting individual or experiencing significant distress/impairment, and being at least 18 years old.', core:['Arousal depends on the target being <b>unaware</b>','No physical contact is usually sought','Often uses opportunity, windows, public settings','Secrecy and risk can heighten arousal'], clinical:'Rarely self-referred; usually identified after legal or relationship consequences. Often co-occurs with other paraphilic interests.'}, exhibitionistic:{overview:'Sexual arousal from exposing one’s genitals to an unsuspecting person, often tied to the observer’s surprise or shock rather than to any further contact.', dsm:'A DSM-5-TR paraphilic disorder requiring ≥6 months of this arousal plus either acting on the urges with a non-consenting person or significant distress/impairment. A specifier records whether the target is prepubertal, physically mature, or both.', core:['Arousal from <b>exposure</b> to an unsuspecting person','Contact is generally not sought','Exposure is often planned and opportunistic','Target age group must be specified'], clinical:'Usually presents through legal channels. Cognitive distortions minimising harm are common and become a treatment focus.'}, frotteuristic:{overview:'Sexual arousal from touching or rubbing against a non-consenting person, typically in crowded settings that allow concealment and easy exit.', dsm:'A DSM-5-TR paraphilic disorder requiring ≥6 months of arousal from touching/rubbing a non-consenting person, with either acting on the urges with a non-consenting person or significant distress/impairment.', core:['Deliberate, <b>surreptitious</b> contact','Typically in crowds (transport, events)','Brief contact while the person appears unaware','Arousal linked to the covert nature of the act'], clinical:'Rarely disclosed voluntarily; usually surfaces after legal contact. Commonly co-occurs with other paraphilic disorders.'}, masochism:{overview:'Sexual arousal from being humiliated, beaten, bound, or otherwise made to suffer. Because it is self-directed and often consensual, the threshold for disorder is the person’s own distress or impairment.', dsm:'A DSM-5-TR paraphilic disorder requiring ≥6 months of masochistic arousal that causes clinically significant distress or impairment. The specifier “with asphyxiophilia” notes arousal involving restriction of breathing.', core:['Arousal from <b>receiving</b> simulated or real suffering','Often enacted with a consenting partner','Diagnosis hinges on <b>distress or impairment</b>','Asphyxiophilia carries serious physical danger'], clinical:'Consensual, non-distressing interest is not a disorder. May present as distress about the interest, relationship strain, or medical sequelae of risky practices.'}, sadism:{overview:'Sexual arousal from the physical or psychological suffering of another person. Severity ranges from fantasy and consensual activity through to coercive, harmful behaviour.', dsm:'A DSM-5-TR paraphilic disorder requiring ≥6 months of arousal from another’s suffering, with either acting on the urges with a non-consenting person or clinically significant distress/impairment.', core:['Arousal is <b>contingent on another’s suffering</b>','May involve consenting partners or non-consenting victims','Threshold differs: harm (non-consent) or distress','Forensic stakes demand accurate diagnosis'], clinical:'Consensual presentations may surface as distress; coercive ones surface forensically. Not all sexual violence reflects this disorder.'}, pedophilic:{overview:'Recurrent, intense sexual arousal involving prepubertal children. A safeguarding-critical diagnosis requiring careful separation of attraction from offending, handled without sensationalism.', dsm:'A DSM-5-TR paraphilic disorder requiring ≥6 months of such arousal; the person has acted on the urges or experiences marked distress or interpersonal difficulty; and is ≥16 years and ≥5 years older than the child. Specifiers cover exclusive/nonexclusive type, sex of the child, and incest-limited.', core:['Attraction is toward <b>prepubertal</b> children (generally ≤13)','Diagnosable via acting on urges <b>or</b> distress/difficulty','Age criteria: person ≥16 and ≥5 years older','Attraction tends to be enduring; behaviour is modifiable'], clinical:'Some are distressed, non-offending, help-seeking; others are identified through offending. Reducing stigma supports help-seeking, while child safety remains the priority.'}, fetishistic:{overview:'Sexual arousal from nonliving objects or a highly specific focus on non-genital body parts, where the focus is often necessary for satisfactory arousal.', dsm:'A DSM-5-TR paraphilic disorder requiring ≥6 months of such arousal causing significant distress/impairment. It excludes clothing used in cross-dressing (transvestic disorder) and genital-stimulation devices (e.g., a vibrator).', core:['Focus on a <b>nonliving object</b> or <b>non-genital body part</b>','The focus is frequently required for arousal','Diagnosis requires <b>distress or impairment</b>','Explicit exclusions apply'], clinical:'Fetishistic interests are common; the disorder is uncommon. Presents only when the interest causes distress or relationship difficulty.'}, transvestic:{overview:'Sexual arousal from cross-dressing. The condition is defined by the arousal together with distress or impairment, not by cross-dressing itself, and not by gender identity.', dsm:'A DSM-5-TR paraphilic disorder requiring ≥6 months of arousal from cross-dressing causing significant distress/impairment. Specifiers include “with fetishism” and “with autogynephilia.”', core:['Sexual <b>arousal</b> is tied to cross-dressing','Most described in heterosexual men, not exclusively','Requires <b>distress or impairment</b>','Distinct from gender dysphoria'], clinical:'Often presents with shame, secrecy, or relationship conflict. Care is affirming and distress-focused, never targeting gender identity.'}
+};
+
+/* ============================================================
+   CARD ASSEMBLY (5 cards per disorder)
+   ============================================================ */
+const SHORT={'Clinical Picture':'Clinical Picture','Differential Diagnosis':'Differential Diagnosis','Biopsychosocial Etiology':'Biopsychosocial Etiology','Management Plan':'Management Plan'};
+function descBack(desc){
+  return block('Overview','',`<p>${desc.overview}</p>`)
+       + block('DSM-5-TR description','',`<p>${desc.dsm}</p>`)
+       + block('Core characteristics','',ul(desc.core))
+       + block('Clinical understanding','',`<p>${desc.clinical}</p>`);
+}
+function disorderCards(d){
+  const desc=DATA.descriptions[d.id]||{overview:'',dsm:'',core:[],clinical:''};
+  const descCard={short:'Description', tab:'Description', frontOnly:true, back:'Description', backBody:descBack(desc)};
+  const rest=d.cards.map(c=>({short:SHORT[c.tab]||c.tab, tab:c.tab, back:c.back, backBody:c.backBody}));
+  return [descCard, ...rest];
+}
+
+/* ============================================================
+   BINDER COVER
+   ============================================================ */
+function coverSection(){
+  return `
+  <header class="cover">
+    <div class="cover-inner">
+      <div class="cover-seal">${svg('book')}</div>
+      <div class="cover-kicker">DSM-5-TR Clinical Reference Collection</div>
+      <h1 class="cover-title">Paraphilic Disorders</h1>
+      <div class="cover-sub">Practitioner&rsquo;s Toolkit</div>
+      <div class="cover-rule"></div>
+      <div class="cover-meta">Clinical Investigator&rsquo;s Handbook &middot; Case File Archive</div>
+    </div>
+  </header>`;
+}
+
+/* ============================================================
+   FOUNDATIONS (prose + clinical diagrams)
+   ============================================================ */
+function diagramPathway(){
+  return `<svg viewBox="0 0 640 380" class="cdiagram" role="img" aria-label="Diagnostic decision pathway">
+    <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>
+    <g class="dg">
+      <rect x="180" y="18" width="280" height="58" rx="6"/>
+      <text x="320" y="42" text-anchor="middle" class="dt">Atypical sexual interest</text>
+      <text x="320" y="60" text-anchor="middle" class="ds">intense &amp; persistent, present ≥6 months</text>
+      <line x1="320" y1="76" x2="320" y2="118" marker-end="url(#ah)"/>
+      <rect x="150" y="120" width="340" height="64" rx="6" class="hl"/>
+      <text x="320" y="146" text-anchor="middle" class="dt">Criterion B threshold</text>
+      <text x="320" y="166" text-anchor="middle" class="ds">distress / impairment, OR acted on with a non-consenting person</text>
+      <line x1="320" y1="184" x2="150" y2="246" marker-end="url(#ah)"/>
+      <line x1="320" y1="184" x2="490" y2="246" marker-end="url(#ah)"/>
+      <text x="212" y="222" text-anchor="middle" class="dl">No</text>
+      <text x="430" y="222" text-anchor="middle" class="dl">Yes</text>
+      <rect x="40" y="248" width="220" height="60" rx="6"/>
+      <text x="150" y="272" text-anchor="middle" class="dt">Not a disorder</text>
+      <text x="150" y="291" text-anchor="middle" class="ds">atypical interest only</text>
+      <rect x="380" y="248" width="220" height="60" rx="6" class="hl2"/>
+      <text x="490" y="272" text-anchor="middle" class="dt">Paraphilic disorder</text>
+      <text x="490" y="291" text-anchor="middle" class="ds">diagnosis met</text>
+      <text x="320" y="344" text-anchor="middle" class="dn">Where another person is involved and non-consenting, the focus shifts to harm, risk &amp; safeguarding.</text>
+    </g>
+  </svg>`;
+}
+function diagramConsent(){
+  return `<div class="flowmap">
+    <div class="fm-node">Does the behaviour involve another person?</div>
+    <div class="fm-split">
+      <div class="fm-branch"><span class="fm-edge">Consensual / self-directed</span><div class="fm-leaf">Threshold = the person&rsquo;s own <b>distress or impairment</b></div></div>
+      <div class="fm-branch"><span class="fm-edge">Non-consenting</span><div class="fm-leaf fm-alert">Threshold = <b>harm &amp; risk</b>; forensic and safeguarding duties apply</div></div>
+    </div>
+  </div>`;
+}
+function comparisonStrip(){
+  const rows=[
+    ['Nature','A description of sexual interest','A clinical diagnosis'], ['Threshold','None required','Distress, impairment, or harm to others'], ['Intervention','Not indicated by itself','Indicated when criteria are met'], ['Examples','Common, often benign interests','Voyeuristic, exhibitionistic, etc. when criteria met']
+  ];
+  return `<div class="compare">
+    <div class="cmp-head"><div></div><div class="cmp-a">Paraphilia (interest)</div><div class="cmp-b">Paraphilic disorder</div></div>
+    ${rows.map(r=>`<div class="cmp-row"><div class="cmp-k">${r[0]}</div><div>${r[1]}</div><div>${r[2]}</div></div>`).join('')}
+  </div>`;
+}
+function introSection(){
+  return `
+  <section class="sec" id="sec-intro">
+    <div class="shell">
+      <div class="filehead"><span class="eyebrow">${svg('notes')} Foundations</span></div>
+      <h2 class="sec-title">Paraphilic Disorders: Foundations</h2>
+      <p class="sec-sub" style="max-width:66ch">The central distinction in this field is between an atypical sexual <em>interest</em> and a diagnosable <em>disorder</em>. Read this first; every case file that follows depends on it.</p>
+
+      <div class="grid g2" style="margin:22px 0 18px">
+        <div class="card pad reveal">
+          <span class="minilabel">${svg('notes')} Definition</span>
+          <h3 class="card-h">What is a paraphilia?</h3>
+          <p class="card-p">An intense, persistent sexual interest outside the usual range of stimulation with consenting, physically mature partners. On its own it is a description of interest, <b>not</b> a mental disorder.</p>
+        </div>
+        <div class="card pad reveal">
+          <span class="minilabel">${svg('book')} Definition</span>
+          <h3 class="card-h">What is a paraphilic disorder?</h3>
+          <p class="card-p">A paraphilia that currently causes <b>distress or impairment</b> to the person, <b>or</b> entails harm or risk of harm to <b>others</b>. That added clinical threshold is what makes it diagnosable.</p>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-bottom:18px;align-items:start">
+        <div class="diagram reveal"><div class="dtitle">${svg('tree')} Diagnostic decision pathway</div>${diagramPathway()}</div>
+        <div class="diagram reveal"><div class="dtitle">${svg('book')} Paraphilia vs. paraphilic disorder</div>${comparisonStrip()}</div>
+      </div>
+
+      <div class="grid g2" style="margin-bottom:8px">
+        ${callout('warn','Role of distress &amp; impairment','','For interests that need not involve another person, the diagnosis depends on whether the pattern impairs functioning or causes significant distress. Egosyntonic interest without distress, impairment, or harm is not a disorder.')}
+        ${callout('ethics','Role of consent','','Several paraphilic disorders are defined by acts toward a non-consenting person. Where another cannot or does not consent, the focus shifts from the individual&rsquo;s distress to harm, risk, and safeguarding.')}
+        ${callout('tip','Clinical assessment considerations','','A thorough assessment includes sexual and forensic history, comorbidity screening, and structured risk appraisal where others may be affected, managing self-report honestly in light of stigma and legal context.')}
+        ${callout('pearl','Ethical considerations','','Practice balances the person&rsquo;s dignity and autonomy against the safety of others. Person-first, non-judgemental language reduces stigma and avoids both moralising and minimisation.')}
+      </div>
+      ${callout('dsm','Why differential diagnosis matters','','Atypical sexual behaviour can also arise from mania, substance intoxication, or neurocognitive change, and several paraphilic disorders resemble one another. Distinguishing a primary paraphilic disorder from look-alikes is necessary before any management plan, and is exactly what the Case Archive rehearses.')}
+    </div>
+  </section>`;
+}
+
+/* ============================================================
+   DISORDER CASE FILES  (compact swipeable index-card deck)
+   ============================================================ */
+const DECK={}, DECK_NAMES={};
+function dcardHTML(id,i,card,fileNo){
+  const title = card.frontOnly ? 'Description' : card.tab;
+  const tag = card.frontOnly ? 'Description' : card.tab;
+  const front = `<div class="dc-pad">
+      <div class="dc-doclabel"><span class="dc-bracket">[ ${tag} ]</span><span class="dc-filenum">File ${fileNo} &middot; Card ${i+1} of 5</span></div>
+      <h3 class="dc-cardtitle">${title}</h3>
+      <div class="dc-tapwrap"><span class="dc-tap">Open card ${svg('magnifier')}</span></div>
+    </div>`;
+  const back = `<div class="dc-pad dc-backpad">
+      <div class="dc-doclabel"><span class="dc-bracket">[ ${tag} ]</span><span class="dc-filenum">File ${fileNo} &middot; Card ${i+1} of 5</span></div>
+      <div class="dc-scroll" onclick="deckTapFlip(this)">${card.backBody}</div>
+      <div class="dc-fliphint">${svg('folder')} Tap header to close</div>
+    </div>`;
+  return `<div class="dcard" data-i="${i}">
+    <div class="dcard-inner">
+      <div class="dc-face dc-front">${front}</div>
+      <div class="dc-face dc-back">${back}</div>
+    </div></div>`;
+}
+function disorderSection(d,num){
+  const cards=disorderCards(d);
+  DECK_NAMES[d.id]=cards.map(c=>c.short);
+  const fileNo=String(num-1).padStart(2,'0');
+  return `
+  <section class="sec casefile" id="sec-${d.id}">
+    <div class="shell">
+      <div class="filehead">
+        <span class="casefile-tag">${svg('folder')} Paraphilic Disorders</span>
+        <span class="filehead-rule"></span>
+      </div>
+      <div class="disorder-head">
+        <div class="big-ic">${svg(DICON[d.id]||'folder')}</div>
+        <div><h2 class="sec-title">${d.name}</h2><p class="sec-sub">${d.short}</p></div>
+      </div>
+      <div class="chips deck-chips">${d.quickchips.map(c=>`<span class="chip ${c.k||''}"><b>${c.label}:</b> ${c.val}</span>`).join('')}</div>
+
+      <div class="deck-wrap">
+        <button class="deck-arrow arrow-prev" onclick="deckPrev('${d.id}')" aria-label="Previous card">&lsaquo;</button>
+        <div class="deck-stage" id="stage-${d.id}">${cards.map((c,i)=>dcardHTML(d.id,i,c,fileNo)).join('')}</div>
+        <button class="deck-arrow arrow-next" onclick="deckNext('${d.id}')" aria-label="Next card">&rsaquo;</button>
+      </div>
+      <div class="deck-foot">
+        <div class="dots" id="dots-${d.id}">${cards.map((c,i)=>`<button class="dot" onclick="deckJump('${d.id}',${i})" aria-label="${c.short}"></button>`).join('')}</div>
+        <div class="deck-label" id="lbl-${d.id}"></div>
+        <div class="deck-hintrow">Swipe or use &lsaquo; &rsaquo; to move &middot; tap card to flip</div>
+      </div>
+    </div>
+  </section>`;
+}
+function layoutDeck(id){
+  const st=DECK[id]; const stage=document.getElementById('stage-'+id); if(!st||!stage)return;
+  const cards=[...stage.querySelectorAll('.dcard')]; const n=cards.length;
+  cards.forEach((el,i)=>{
+    const pos=i-st.cur; el.dataset.pos=pos;
+    el.style.transition='transform .45s var(--ease),opacity .45s var(--ease)';
+    let t,o='1',z=10,pe='none';
+    if(pos===0){ t='translateX(0) translateY(0) rotate(0deg) scale(1)'; z=40; pe='auto'; el.classList.toggle('flip',!!st.flip); }
+    else if(pos>0){ const p=Math.min(pos,3); t=`translateX(${p*13}px) translateY(${p*9}px) rotate(${p*0.9}deg) scale(${(1-p*0.04).toFixed(3)})`; z=40-p; o= pos>3?'0':(pos===3?'0.45':pos===2?'0.7':'0.9'); el.classList.remove('flip'); }
+    else { t='translateX(-135%) rotate(-7deg) scale(.94)'; o='0'; z=5; el.classList.remove('flip'); }
+    el.style.transform=t; el.style.opacity=o; el.style.zIndex=z; el.style.pointerEvents=pe;
+  });
+  document.querySelectorAll('#dots-'+id+' .dot').forEach((dt,i)=>dt.classList.toggle('on',i===st.cur));
+  const lbl=document.getElementById('lbl-'+id);
+  if(lbl){const names=DECK_NAMES[id]||[]; lbl.textContent=`${st.cur+1} / ${n} · ${names[st.cur]||''}`;}
+  const wrap=stage.closest('.deck-wrap');
+  const pv=wrap.querySelector('.arrow-prev'), nx=wrap.querySelector('.arrow-next');
+  if(pv) pv.disabled=st.cur===0;
+  if(nx) nx.disabled=st.cur===n-1;
+}
+function deckNext(id){const st=DECK[id];const n=document.querySelectorAll('#stage-'+id+' .dcard').length;if(st.cur<n-1){st.cur++;st.flip=false;layoutDeck(id);}}
+function deckPrev(id){const st=DECK[id];if(st.cur>0){st.cur--;st.flip=false;layoutDeck(id);}}
+function deckJump(id,i){const st=DECK[id];st.cur=i;st.flip=false;layoutDeck(id);}
+function deckFlip(id){const st=DECK[id];st.flip=!st.flip;layoutDeck(id);}
+function deckTapFlip(el){const stage=el.closest('.deck-stage');if(!stage)return;deckFlip(stage.id.replace('stage-',''));}
+window.deckNext=deckNext;window.deckPrev=deckPrev;window.deckJump=deckJump;window.deckTapFlip=deckTapFlip;
+function initDeckGestures(id){
+  const stage=document.getElementById('stage-'+id); if(!stage)return;
+  let startX=0,startY=0,dx=0,dragging=false,moved=false;
+  const active=()=>stage.querySelector('.dcard[data-pos="0"]');
+  stage.addEventListener('pointerdown',e=>{
+    if(e.target.closest('.dc-scroll'))return;
+    dragging=true;moved=false;startX=e.clientX;startY=e.clientY;dx=0;
+    try{stage.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    dx=e.clientX-startX; const dy=e.clientY-startY;
+    if(Math.abs(dx)>8||Math.abs(dy)>8) moved=true;
+    if(Math.abs(dx)>Math.abs(dy)){ const a=active(); if(a){a.style.transition='none';a.style.transform=`translateX(${dx}px) rotate(${(dx*0.02).toFixed(2)}deg)`;} e.preventDefault(); }
+  });
+  function end(){
+    if(!dragging)return; dragging=false; const a=active(); if(a) a.style.transition='';
+    if(!moved){ deckFlip(id); return; }
+    if(dx<=-55) deckNext(id); else if(dx>=55) deckPrev(id); else layoutDeck(id);
+  }
+  stage.addEventListener('pointerup',end);
+  stage.addEventListener('pointercancel',()=>{dragging=false;layoutDeck(id)});
+}
+
+/* ============================================================
+   CLINICAL CASE ARCHIVE (folder grid, tap to toggle)
+   ============================================================ */
+function caseTap(el,e){ el.classList.toggle('flipped'); }
+window.caseTap=caseTap;
+function caseCardHTML(c){
+  const lvl=c.level;
+  const fid='A'+String(c.no).padStart(2,'0');
+  return `<div class="case" onclick="caseTap(this,event)">
+    <div class="case-inner">
+      <div class="case-face">
+        <div class="case-tab">${svg('folder')} Case File ${fid}</div>
+        <div class="case-meta"><span class="case-conf">Confidential</span><span class="case-lvl ${lvl}">${lvl}</span></div>
+        <h3 class="case-h">Presenting Information</h3>
+        <div class="scn">${c.front}</div>
+        <div class="case-cta">Open case file ${svg('magnifier')}</div>
+      </div>
+      <div class="case-face case-back">
+        <div class="case-tab">${svg('folder')} Case File ${fid} &middot; Formulation</div>
+        <div class="case-scroll">
+          <h4>Diagnostic formulation</h4><div class="dx">${c.dx}</div>
+          <h4>DSM-5-TR analysis</h4><p>${c.reasoning}</p>
+          <h4>Differential diagnosis</h4><p>${c.diff}</p>
+          <h4>Clinical reasoning</h4><p>${c.clues}</p>
+        </div>
+        <div class="case-closehint">${svg('folder')} Tap header to close file</div>
+      </div>
+    </div>
+  </div>`;
+}
+function casesSection(){
+  return `
+  <section class="sec" id="sec-cases">
+    <div class="shell">
+      <div class="filehead"><span class="eyebrow">${svg('archive')} Diagnostic reasoning</span></div>
+      <h2 class="sec-title">Clinical Case Archive</h2>
+      <p class="sec-sub" style="max-width:68ch">Composite, de-identified case folders for differential-diagnosis practice. Open each file to read the presenting information, commit to a formulation, then review the diagnostic reasoning. Some files are deliberate look-alike traps.</p>
+      <div class="case-grid" style="margin-top:20px">${DATA.cases.map(caseCardHTML).join('')}</div>
+    </div>
+  </section>`;
+}
+
+/* ============================================================
+   REFERENCES (research-binder bibliography)
+   ============================================================ */
+function referencesSection(){
+  return `
+  <section class="sec" id="sec-references">
+    <div class="shell">
+      <div class="filehead"><span class="eyebrow">${svg('bookmark')} Bibliography</span></div>
+      <h2 class="sec-title">References</h2>
+      <p class="sec-sub">Compiled in APA 7th edition. All clinical content in this handbook is paraphrased and original.</p>
+      <div class="ref-list">${DATA.references.map(r=>`<div class="ref">${r}</div>`).join('')}</div>
+    </div>
+  </section>`;
+}
+
+/* ============================================================
+   NAV / DRAWER
+   ============================================================ */
+const NAVITEMS=[
+  {id:'sec-intro', i:'notes', label:'Foundations'}, {id:'sec-voyeuristic', i:'folder', label:'Voyeuristic Disorder', n:'01'}, {id:'sec-exhibitionistic', i:'folder', label:'Exhibitionistic Disorder', n:'02'}, {id:'sec-frotteuristic', i:'folder', label:'Frotteuristic Disorder', n:'03'}, {id:'sec-masochism', i:'folder', label:'Sexual Masochism Disorder', n:'04'}, {id:'sec-sadism', i:'folder', label:'Sexual Sadism Disorder', n:'05'}, {id:'sec-pedophilic', i:'folder', label:'Pedophilic Disorder', n:'06'}, {id:'sec-fetishistic', i:'folder', label:'Fetishistic Disorder', n:'07'}, {id:'sec-transvestic', i:'folder', label:'Transvestic Disorder', n:'08'}, {id:'sec-cases', i:'archive', label:'Clinical Case Archive'}, {id:'sec-references', i:'bookmark', label:'References'}
+];
+function navLink(it){return `<a onclick="navTo('${it.id}')"><span class="dn">${svg(it.i)}</span><span class="dn-l">${it.label}</span>${it.n?`<span class="dn-n">${it.n}</span>`:''}</a>`}
+function buildDrawer(){
+  const nav=document.getElementById('drawerNav'); if(!nav)return;
+  nav.innerHTML =
+    `<div class="grp">Foundations</div>`+NAVITEMS.slice(0,1).map(navLink).join('')+
+    `<div class="grp">Case Files</div>`+NAVITEMS.slice(1,9).map(navLink).join('')+
+    `<div class="grp">Archive &amp; Sources</div>`+NAVITEMS.slice(9).map(navLink).join('');
+}
+function toggleDrawer(open){
+  const dr=document.getElementById('drawer'), ov=document.getElementById('drawerOv');
+  const show = open===undefined ? !dr.classList.contains('open') : open;
+  dr.classList.toggle('open',show); ov.classList.toggle('open',show);
+  document.body.style.overflow = show ? 'hidden' : '';
+}
+function navTo(id){ toggleDrawer(false); const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+window.toggleDrawer=toggleDrawer; window.navTo=navTo;
+
+/* ============================================================
+   REVEAL + BOOT
+   ============================================================ */
+let _io;
+function observeReveals(){
+  if(typeof IntersectionObserver==='undefined')return;
+  if(_io)_io.disconnect();
+  _io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');_io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>_io.observe(el));
+}
+function renderPage(){
+  const page=document.getElementById('page');
+  let html=coverSection()+introSection();
+  DATA.disorders.forEach((d,i)=>{ html+=disorderSection(d,i+2); });
+  html+=casesSection();
+  html+=referencesSection();
+  page.innerHTML=html;
+  buildDrawer();
+  DATA.disorders.forEach(d=>{ DECK[d.id]={cur:0,flip:false}; layoutDeck(d.id); initDeckGestures(d.id); });
+  observeReveals();
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') toggleDrawer(false); });
+renderPage();
+
+
+
+</script>
+</body>
+</html>
